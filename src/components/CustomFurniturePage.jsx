@@ -31,6 +31,7 @@ export default function CustomFurniturePage() {
     material: 'American White Oak (Kiln-Dried)',
     finish: 'Natural Matte Clear Bio-Oil',
     description: '',
+    accessories: '',
     name: '',
     phone: '',
     email: '',
@@ -87,6 +88,15 @@ export default function CustomFurniturePage() {
     'Bleached Scandinavian Sand'
   ];
 
+  const accessoryOptions = [
+    'Standard / No Additional Accessories',
+    'Integrated Warm LED Strips & Channels',
+    'Concealed Soft-Close Blum Hinges & Runners',
+    'Brushed Brass & Champagne Bronze Handles',
+    'Smoked / Fluted Glass Inserts',
+    'Custom Storage Dividers & Trays'
+  ];
+
   const handleImageUpload = (e) => {
     const file = e.target.files && e.target.files[0];
     if (file) {
@@ -137,6 +147,7 @@ export default function CustomFurniturePage() {
       material: 'American White Oak (Kiln-Dried)',
       finish: 'Natural Matte Clear Bio-Oil',
       description: '',
+      accessories: '',
       name: '',
       phone: '',
       email: '',
@@ -213,6 +224,7 @@ export default function CustomFurniturePage() {
           <div className="bg-[#F0EDE6] p-4 text-xs text-charcoal-700 text-left mb-8 space-y-1">
             <p><strong>Piece Requested:</strong> {formData.pieceType}</p>
             <p><strong>Wood & Finish:</strong> {formData.material} — {formData.finish}</p>
+            {formData.accessories && <p><strong>Accessories:</strong> {formData.accessories}</p>}
             {formData.width && <p><strong>Dimensions:</strong> {formData.width}W x {formData.height}H x {formData.depth}D cm</p>}
             <p><strong>Contact:</strong> {formData.name} ({formData.phone})</p>
           </div>
@@ -392,10 +404,30 @@ export default function CustomFurniturePage() {
             />
           </div>
 
-          {/* 6. Upload inspiration image — Both Possibilities */}
-          <div className="space-y-4">
+          {/* 6. Choice of accessories */}
+          <div className="space-y-3">
             <div className="flex items-center space-x-2">
               <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">6</span>
+              <h3 className="font-serif text-xl text-charcoal-900 font-normal">
+                Choice of accessories
+              </h3>
+            </div>
+            <select
+              value={formData.accessories}
+              onChange={(e) => setFormData(prev => ({ ...prev, accessories: e.target.value }))}
+              className="w-full bg-white border border-[#D8D2C2] px-4 py-3.5 text-xs text-charcoal-800 focus:outline-none focus:border-[#1D2743] cursor-pointer"
+            >
+              <option value="">Select accessories...</option>
+              {accessoryOptions.map(opt => (
+                <option key={opt} value={opt}>{opt}</option>
+              ))}
+            </select>
+          </div>
+
+          {/* 7. Upload inspiration image — Both Possibilities */}
+          <div className="space-y-4">
+            <div className="flex items-center space-x-2">
+              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">7</span>
               <h3 className="font-serif text-xl sm:text-2xl text-charcoal-900 font-normal">
                 Inspiration Image
               </h3>
@@ -577,10 +609,10 @@ export default function CustomFurniturePage() {
             )}
           </div>
 
-          {/* 7. Contact information */}
+          {/* 8. Contact information */}
           <div className="space-y-4 pt-4 border-t border-[#E9E2D5]">
             <div className="flex items-center space-x-2">
-              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">7</span>
+              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">8</span>
               <h3 className="font-serif text-xl sm:text-2xl text-charcoal-900 font-normal">
                 Contact information
               </h3>
