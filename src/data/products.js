@@ -157,11 +157,11 @@ export const PRODUCTS = [
     delivery: "Full bedroom white-glove setup, assembly and headboard leveling included.",
     finishes: [{"name": "Warm Oat Fabric & Oak", "hex": "#DDD4C4"}, {"name": "Cream Bouclé & Oak", "hex": "#EAE3D5"}, {"name": "Smoked Walnut Frame", "hex": "#533C29"}],
     sizes: ["180 x 200 cm (Queen/King)", "200 x 200 cm (Super King)", "180 x 200 cm + End-of-Bed Bench", "Custom Dimensions"],
-    primaryImage: "/images/products/image24.png",
-    secondaryImage: "/images/products/image29.png",
+    primaryImage: "/images/products/image29.png",
+    secondaryImage: "/images/products/image24.png",
     gallery: [
-      "/images/products/image24.png",
       "/images/products/image29.png",
+      "/images/products/image24.png",
       "/images/products/image40.jpg"
     ]
   },
