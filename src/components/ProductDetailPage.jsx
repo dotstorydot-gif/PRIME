@@ -12,6 +12,7 @@ import {
   Ruler, 
   Sparkles, 
   ChevronRight, 
+  ChevronLeft,
   Minus, 
   Plus, 
   Check, 
@@ -43,6 +44,43 @@ export default function ProductDetailPage() {
   const galleryList = product.gallery && product.gallery.length > 0
     ? product.gallery
     : [product.primaryImage, product.secondaryImage].filter(Boolean);
+
+  const activeIndex = galleryList.indexOf(activeImage);
+  const currentIndex = activeIndex >= 0 ? activeIndex : 0;
+
+  const [touchStartX, setTouchStartX] = useState(null);
+  const [touchEndX, setTouchEndX] = useState(null);
+
+  const handlePrevImage = (e) => {
+    if (e) e.stopPropagation();
+    const nextIdx = (currentIndex - 1 + galleryList.length) % galleryList.length;
+    setActiveImage(galleryList[nextIdx]);
+  };
+
+  const handleNextImage = (e) => {
+    if (e) e.stopPropagation();
+    const nextIdx = (currentIndex + 1) % galleryList.length;
+    setActiveImage(galleryList[nextIdx]);
+  };
+
+  const handleTouchStart = (e) => {
+    setTouchEndX(null);
+    setTouchStartX(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e) => {
+    setTouchEndX(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStartX || !touchEndX) return;
+    const distance = touchStartX - touchEndX;
+    if (distance > 45) {
+      handleNextImage();
+    } else if (distance < -45) {
+      handlePrevImage();
+    }
+  };
 
   useEffect(() => {
     setActiveImage(product.primaryImage);
@@ -106,17 +144,71 @@ export default function ProductDetailPage() {
         {/* Left: Product Imagery Gallery */}
         <div className="lg:col-span-7 space-y-4">
           
-          {/* Sole Authentic Product Picture */}
-          <div className="relative aspect-[4/3] sm:aspect-[1/1] overflow-hidden bg-[#FAF8F5] border border-[#D8D2C2] shadow-sm">
+          {/* Product Gallery Carousel Frame with Touch Swipe */}
+          <div 
+            className="relative aspect-[4/3] sm:aspect-[1/1] overflow-hidden bg-[#FAF8F5] border border-[#D8D2C2] shadow-sm select-none touch-pan-y"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          >
             <img
-              src={activeImage || product.primaryImage}
+              src={galleryList[currentIndex] || product.primaryImage}
               alt={`${product.name} detailed view`}
               className="w-full h-full object-cover object-center transition-all duration-300"
+              draggable={false}
             />
+
+            {/* Navigation Arrows (if multiple gallery photos) */}
+            {galleryList.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={handlePrevImage}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#1D2743] shadow-md flex items-center justify-center transition-all duration-200 opacity-90 hover:opacity-100 z-10 cursor-pointer hover:scale-105"
+                  aria-label="Previous photo"
+                  title="Previous photo"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleNextImage}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#1D2743] shadow-md flex items-center justify-center transition-all duration-200 opacity-90 hover:opacity-100 z-10 cursor-pointer hover:scale-105"
+                  aria-label="Next photo"
+                  title="Next photo"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+
+                {/* Photo Counter Pill (e.g. 1 / 3) */}
+                <div className="absolute top-4 left-4 px-2.5 py-1 bg-[#1D2743]/85 text-[#F1E7CC] text-[11px] font-medium tracking-wider rounded backdrop-blur-sm z-10 pointer-events-none">
+                  {currentIndex + 1} / {galleryList.length}
+                </div>
+
+                {/* Indicator Dots */}
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
+                  {galleryList.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); setActiveImage(galleryList[idx]); }}
+                      className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
+                        idx === currentIndex 
+                          ? 'w-6 bg-[#1D2743]' 
+                          : 'w-2 bg-white/80 hover:bg-white shadow-sm'
+                      }`}
+                      aria-label={`Go to photo ${idx + 1}`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+
             {/* Top Right Wishlist Icon */}
             <button
               onClick={() => toggleWishlist(product.id)}
-              className={`absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center transition-all ${
+              className={`absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center transition-all z-10 ${
                 wishlisted 
                   ? 'bg-[#1D2743] text-[#F1E7CC]' 
                   : 'bg-white/90 backdrop-blur-sm text-charcoal-700 hover:text-[#1D2743]'
@@ -131,7 +223,7 @@ export default function ProductDetailPage() {
           {galleryList.length > 1 && (
             <div className="flex items-center gap-3 pt-1">
               {galleryList.map((imgUrl, idx) => {
-                const isActive = (activeImage || product.primaryImage) === imgUrl;
+                const isActive = currentIndex === idx;
                 return (
                   <button
                     key={idx}

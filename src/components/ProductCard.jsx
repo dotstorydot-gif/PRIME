@@ -46,9 +46,9 @@ export default function ProductCard({ product }) {
         
         {/* Product Image */}
         <img
-          src={product.primaryImage}
+          src={isHovered && product.secondaryImage ? product.secondaryImage : product.primaryImage}
           alt={product.name}
-          className="w-full h-full object-cover object-center transform transition-transform duration-500 ease-out group-hover:scale-105"
+          className="w-full h-full object-cover object-center transform transition-all duration-500 ease-out group-hover:scale-105"
           loading="lazy"
         />
 

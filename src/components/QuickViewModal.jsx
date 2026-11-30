@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useStore } from '../context/StoreContext';
-import { X, Heart, ShoppingBag, Eye, ArrowRight } from 'lucide-react';
+import { X, Heart, ShoppingBag, Eye, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function QuickViewModal() {
   const { 
@@ -25,6 +25,47 @@ export default function QuickViewModal() {
     product.sizes ? product.sizes[0] : 'Standard'
   );
   const [quantity, setQuantity] = useState(1);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  const galleryList = product.gallery && product.gallery.length > 0
+    ? product.gallery
+    : [product.primaryImage, product.secondaryImage].filter(Boolean);
+
+  const [touchStartX, setTouchStartX] = useState(null);
+  const [touchEndX, setTouchEndX] = useState(null);
+
+  const handlePrevImage = (e) => {
+    if (e) e.stopPropagation();
+    setActiveImageIndex((prev) => (prev - 1 + galleryList.length) % galleryList.length);
+  };
+
+  const handleNextImage = (e) => {
+    if (e) e.stopPropagation();
+    setActiveImageIndex((prev) => (prev + 1) % galleryList.length);
+  };
+
+  const handleTouchStart = (e) => {
+    setTouchEndX(null);
+    setTouchStartX(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e) => {
+    setTouchEndX(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStartX || !touchEndX) return;
+    const distance = touchStartX - touchEndX;
+    if (distance > 45) {
+      handleNextImage();
+    } else if (distance < -45) {
+      handlePrevImage();
+    }
+  };
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+  }, [product.id]);
 
   const handleAdd = () => {
     addToCart(product, {
@@ -62,13 +103,64 @@ export default function QuickViewModal() {
 
         <div className="grid grid-cols-1 md:grid-cols-2">
           
-          {/* Image */}
-          <div className="aspect-square bg-[#EFECE6] relative overflow-hidden">
+          {/* Image Frame with Swipe and Navigation */}
+          <div 
+            className="aspect-square bg-[#EFECE6] relative overflow-hidden select-none touch-pan-y"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+          >
             <img
-              src={product.primaryImage}
+              src={galleryList[activeImageIndex] || product.primaryImage}
               alt={product.name}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center transition-all duration-300"
+              draggable={false}
             />
+
+            {/* Prev / Next Arrows if multiple photos */}
+            {galleryList.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={handlePrevImage}
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#1D2743] shadow flex items-center justify-center transition-all opacity-90 hover:opacity-100 z-10 cursor-pointer"
+                  aria-label="Previous photo"
+                  title="Previous photo"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNextImage}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#1D2743] shadow flex items-center justify-center transition-all opacity-90 hover:opacity-100 z-10 cursor-pointer"
+                  aria-label="Next photo"
+                  title="Next photo"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+
+                {/* Counter & Indicator Dots */}
+                <div className="absolute top-3 left-3 px-2 py-0.5 bg-[#1D2743]/85 text-[#F1E7CC] text-[10px] font-medium tracking-wider rounded backdrop-blur-sm z-10 pointer-events-none">
+                  {activeImageIndex + 1} / {galleryList.length}
+                </div>
+
+                <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
+                  {galleryList.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); setActiveImageIndex(idx); }}
+                      className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                        idx === activeImageIndex 
+                          ? 'w-5 bg-[#1D2743]' 
+                          : 'w-1.5 bg-white/80 hover:bg-white shadow-sm'
+                      }`}
+                      aria-label={`Go to slide ${idx + 1}`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
           </div>
 
           {/* Content */}
