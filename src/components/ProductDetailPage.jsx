@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useStore } from '../context/StoreContext';
 import { PRODUCTS } from '../data/products';
 import ProductCard from './ProductCard';
@@ -35,11 +35,20 @@ export default function ProductDetailPage() {
   const [selectedSize, setSelectedSize] = useState(product.sizes ? product.sizes[0] : 'Standard');
   const [quantity, setQuantity] = useState(1);
   const [activeAccordion, setActiveAccordion] = useState('dimensions');
+  const [activeImage, setActiveImage] = useState(product.primaryImage);
 
   const wishlisted = isInWishlist(product.id);
 
   // Gallery items (fallback to primary & secondary if no gallery)
-  const productImg = product.primaryImage;
+  const galleryList = product.gallery && product.gallery.length > 0
+    ? product.gallery
+    : [product.primaryImage, product.secondaryImage].filter(Boolean);
+
+  useEffect(() => {
+    setActiveImage(product.primaryImage);
+    if (product.finishes && product.finishes[0]) setSelectedFinish(product.finishes[0].name);
+    if (product.sizes && product.sizes[0]) setSelectedSize(product.sizes[0]);
+  }, [product.id, product.primaryImage]);
 
   const relatedProducts = PRODUCTS.filter(p => p.id !== product.id).slice(0, 3);
 
@@ -100,9 +109,9 @@ export default function ProductDetailPage() {
           {/* Sole Authentic Product Picture */}
           <div className="relative aspect-[4/3] sm:aspect-[1/1] overflow-hidden bg-[#FAF8F5] border border-[#D8D2C2] shadow-sm">
             <img
-              src={product.primaryImage}
+              src={activeImage || product.primaryImage}
               alt={`${product.name} detailed view`}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center transition-all duration-300"
             />
             {/* Top Right Wishlist Icon */}
             <button
@@ -117,6 +126,35 @@ export default function ProductDetailPage() {
               <Heart className={`w-4 h-4 ${wishlisted ? 'fill-current' : ''}`} />
             </button>
           </div>
+
+          {/* Multiple Gallery Photos Thumbnails */}
+          {galleryList.length > 1 && (
+            <div className="flex items-center gap-3 pt-1">
+              {galleryList.map((imgUrl, idx) => {
+                const isActive = (activeImage || product.primaryImage) === imgUrl;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActiveImage(imgUrl)}
+                    className={`relative w-20 h-20 overflow-hidden border-2 transition-all cursor-pointer ${
+                      isActive
+                        ? 'border-[#1D2743] ring-1 ring-[#1D2743] opacity-100 shadow-sm'
+                        : 'border-[#D8D2C2] opacity-60 hover:opacity-100'
+                    }`}
+                    title={`View angle ${idx + 1}`}
+                  >
+                    <img
+                      src={imgUrl}
+                      alt={`${product.name} thumbnail ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           {/* Craft Guarantee Box */}
           <div className="bg-[#FAF8F5] p-5 border border-[#D8D2C2] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-charcoal-700 mt-6">
             <div className="flex items-center space-x-2.5">
