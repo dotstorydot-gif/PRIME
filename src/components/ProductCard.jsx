@@ -19,6 +19,10 @@ export default function ProductCard({ product }) {
 
   const handleQuickAdd = (e) => {
     e.stopPropagation();
+    if (product.isCustomized || !product.price) {
+      viewProduct(product.id);
+      return;
+    }
     addToCart(product);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 2000);
@@ -109,6 +113,11 @@ export default function ProductCard({ product }) {
             <span className="text-[10px] uppercase tracking-[0.2em] text-[#1D2743] font-bold">
               {product.category}
             </span>
+            {product.isCustomized && (
+              <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1D2743] text-[#F1E7CC] font-semibold border border-[#1D2743] shadow-xs">
+                Customized
+              </span>
+            )}
             {product.tag && product.tag.toLowerCase() !== product.category.toLowerCase() && (
               <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F1E7CC]/60 text-[#1D2743] font-medium border border-[#D8D2C2]">
                 {product.tag}
@@ -126,7 +135,7 @@ export default function ProductCard({ product }) {
           </h3>
 
           <p className="text-xs sm:text-sm font-sans text-[#1D2743] font-semibold tracking-wide">
-            {formatEGP(product.price, product.priceUnit)}
+            {product.priceDisplay || formatEGP(product.price, product.priceUnit)}
           </p>
         </div>
 

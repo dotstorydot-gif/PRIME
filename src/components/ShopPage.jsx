@@ -86,9 +86,17 @@ export default function ShopPage() {
 
     // Sorting: Realistic, mathematically correct & curated
     if (sortBy === 'price-low') {
-      result.sort((a, b) => (a.price || 0) - (b.price || 0));
+      result.sort((a, b) => {
+        if (!a.price) return 1;
+        if (!b.price) return -1;
+        return a.price - b.price;
+      });
     } else if (sortBy === 'price-high') {
-      result.sort((a, b) => (b.price || 0) - (a.price || 0));
+      result.sort((a, b) => {
+        if (!a.price) return 1;
+        if (!b.price) return -1;
+        return b.price - a.price;
+      });
     } else if (sortBy === 'newest') {
       result.sort((a, b) => {
         const dateA = new Date(a.releaseDate || '2026-01-01').getTime();

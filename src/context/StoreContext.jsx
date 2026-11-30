@@ -188,8 +188,11 @@ export function StoreProvider({ children }) {
 
   // Currency Formatter
   const formatEGP = (amount, unit = '') => {
+    if (typeof amount === 'string' && isNaN(Number(amount))) {
+      return amount;
+    }
     if (amount === null || amount === undefined || amount === 0) {
-      return 'Price Upon Request';
+      return 'Price based on m²';
     }
     const formatted = new Intl.NumberFormat('en-EG', {
       style: 'currency',

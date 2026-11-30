@@ -273,6 +273,11 @@ export default function ProductDetailPage() {
               <span className="text-xs uppercase tracking-[0.25em] text-[#1d2743] font-bold">
                 {product.category}
               </span>
+              {product.isCustomized && (
+                <span className="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#1D2743] text-[#F1E7CC] font-semibold border border-[#1D2743] shadow-xs">
+                  Customized
+                </span>
+              )}
               {product.tag && (
                 <span className="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sand-200/80 text-[#1d2743] font-medium border border-sand-300">
                   {product.tag}
@@ -288,8 +293,13 @@ export default function ProductDetailPage() {
               {product.name}
             </h1>
             <p className="text-2xl font-serif text-[#1d2743] font-semibold">
-              {formatEGP(product.price, product.priceUnit)}
+              {product.priceDisplay || formatEGP(product.price, product.priceUnit)}
             </p>
+            {product.isCustomized && (
+              <p className="text-xs text-charcoal-500 font-light mt-0.5">
+                Calculated according to square meters (m²) tailored to your space dimensions.
+              </p>
+            )}
             <p className="text-sm text-charcoal-600 font-light leading-relaxed pt-1">
               {product.description}
             </p>
@@ -383,30 +393,37 @@ export default function ProductDetailPage() {
                 </button>
               </div>
 
-              {/* Primary: Add to Cart */}
+              {/* Primary: Add to Cart or Request Quote */}
               <button
                 type="button"
-                onClick={handleAddToCart}
-                className="flex-1 py-4 bg-[#1d2743] text-[#fae6c3] hover:bg-[#182032] text-xs uppercase tracking-[0.2em] font-medium transition-all shadow-sm flex items-center justify-center space-x-2 rounded-md"
+                onClick={product.isCustomized || !product.price ? handleCustomize : handleAddToCart}
+                className="flex-1 py-4 bg-[#1d2743] text-[#fae6c3] hover:bg-[#182032] text-xs uppercase tracking-[0.2em] font-medium transition-all shadow-sm flex items-center justify-center space-x-2 rounded-md cursor-pointer"
               >
-                <ShoppingBag className="w-4 h-4" />
-                <span>
-                  {product.price
-                    ? `Add to Bag — ${formatEGP(product.price * quantity, product.priceUnit)}`
-                    : 'Request Custom Quote'}
-                </span>
+                {product.isCustomized || !product.price ? (
+                  <>
+                    <Compass className="w-4 h-4" />
+                    <span>Request Custom Quote (Per m²)</span>
+                  </>
+                ) : (
+                  <>
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>Add to Bag — {formatEGP(product.price * quantity, product.priceUnit)}</span>
+                  </>
+                )}
               </button>
             </div>
 
-            {/* Secondary: Customize This Piece */}
-            <button
-              type="button"
-              onClick={handleCustomize}
-              className="w-full py-3.5 border border-[#1d2743] text-[#1d2743] hover:bg-[#fae6c3]/20 text-xs uppercase tracking-[0.2em] font-medium transition-all flex items-center justify-center space-x-2 rounded-md"
-            >
-              <Compass className="w-4 h-4 text-[#1D2743]" />
-              <span>Customize This Piece</span>
-            </button>
+            {/* Secondary: Customize This Piece (if standard piece) */}
+            {!product.isCustomized && (
+              <button
+                type="button"
+                onClick={handleCustomize}
+                className="w-full py-3.5 border border-[#1d2743] text-[#1d2743] hover:bg-[#fae6c3]/20 text-xs uppercase tracking-[0.2em] font-medium transition-all flex items-center justify-center space-x-2 rounded-md"
+              >
+                <Compass className="w-4 h-4" />
+                <span>Tailor & Customize Dimensions</span>
+              </button>
+            )}
           </div>
 
           {/* Accordion Specs & Information */}

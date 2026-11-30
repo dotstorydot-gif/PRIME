@@ -170,6 +170,11 @@ export default function QuickViewModal() {
                 <span className="text-[10px] uppercase tracking-[0.2em] text-[#1d2743] font-bold">
                   {product.category}
                 </span>
+                {product.isCustomized && (
+                  <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1D2743] text-[#F1E7CC] font-semibold border border-[#1D2743]">
+                    Customized
+                  </span>
+                )}
                 {product.tag && (
                   <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sand-200/80 text-[#1d2743] font-medium border border-sand-300">
                     {product.tag}
@@ -185,7 +190,7 @@ export default function QuickViewModal() {
                 {product.name}
               </h3>
               <p className="text-xl font-serif text-[#1d2743] font-semibold mt-2">
-                {formatEGP(product.price, product.priceUnit)}
+                {product.priceDisplay || formatEGP(product.price, product.priceUnit)}
               </p>
               <p className="text-xs text-charcoal-600 font-light mt-3 leading-relaxed">
                 {product.tagline || product.description}
@@ -222,11 +227,11 @@ export default function QuickViewModal() {
               <div className="flex items-center space-x-3">
                 <button
                   type="button"
-                  onClick={handleAdd}
+                  onClick={product.isCustomized || !product.price ? handleFullView : handleAdd}
                   className="flex-1 py-3.5 bg-[#1D2743] text-[#F1E7CC] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#141B2E] transition-colors flex items-center justify-center space-x-2"
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>Add to Bag</span>
+                  <span>{product.isCustomized || !product.price ? 'Request Custom Quote (Per m²)' : 'Add to Bag'}</span>
                 </button>
 
                 <button

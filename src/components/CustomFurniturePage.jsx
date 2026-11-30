@@ -527,11 +527,18 @@ export default function CustomFurniturePage() {
                               <h4 className="font-serif text-sm font-medium text-charcoal-900 group-hover:text-[#1D2743] transition-colors">
                                 {work.title}
                               </h4>
-                              {work.tag && (
-                                <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 bg-[#FAF8F5] text-[#1D2743] border border-[#D8D2C2] rounded shrink-0">
-                                  {work.tag}
-                                </span>
-                              )}
+                              <div className="flex items-center gap-1 shrink-0">
+                                {work.isCustomized && (
+                                  <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 bg-[#1D2743] text-[#F1E7CC] font-semibold rounded shadow-xs">
+                                    Customized
+                                  </span>
+                                )}
+                                {work.tag && (
+                                  <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 bg-[#FAF8F5] text-[#1D2743] border border-[#D8D2C2] rounded">
+                                    {work.tag}
+                                  </span>
+                                )}
+                              </div>
                             </div>
                             <p className="text-[10px] text-charcoal-500 mt-1 line-clamp-2">{work.dimensions || work.location}</p>
                           </div>
