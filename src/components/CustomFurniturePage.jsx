@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useStore } from '../context/StoreContext';
 import { 
   Upload, 
@@ -12,7 +12,8 @@ import {
   MessageSquare,
   ArrowRight,
   Check,
-  ChevronRight
+  ChevronRight,
+  ChevronDown
 } from 'lucide-react';
 import { PREVIOUS_CUSTOM_WORKS } from '../data/products';
 
@@ -42,6 +43,19 @@ export default function CustomFurniturePage() {
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [ticketId, setTicketId] = useState('');
+  const [isAccessoryOpen, setIsAccessoryOpen] = useState(false);
+  const accessoryDropdownRef = useRef(null);
+
+  // Close accessories dropdown on outside click
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (accessoryDropdownRef.current && !accessoryDropdownRef.current.contains(event.target)) {
+        setIsAccessoryOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   // Handle prefill if directed from product page
   useEffect(() => {
@@ -387,10 +401,88 @@ export default function CustomFurniturePage() {
             </div>
           </div>
 
-          {/* 5. Describe your idea */}
+          {/* 5. Choice of accessories */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
               <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">5</span>
+              <h3 className="font-serif text-xl text-charcoal-900 font-normal">
+                Choice of accessories
+              </h3>
+            </div>
+            
+            {/* Themed Dropdown matching the Prime Wood Arthouse Warm Cream & Navy aesthetic */}
+            <div className="relative" ref={accessoryDropdownRef}>
+              <button
+                type="button"
+                onClick={() => setIsAccessoryOpen(prev => !prev)}
+                className="w-full bg-[#FAF8F5] border border-[#D8D2C2] hover:border-[#1D2743] px-4 py-3.5 text-xs text-left flex items-center justify-between transition-all duration-200 focus:outline-none focus:border-[#1D2743] focus:ring-1 focus:ring-[#1D2743] cursor-pointer shadow-2xs group"
+                aria-haspopup="listbox"
+                aria-expanded={isAccessoryOpen}
+              >
+                <span className={formData.accessories ? "text-charcoal-900 font-medium tracking-wide" : "text-charcoal-400 font-light"}>
+                  {formData.accessories || "Select accessories..."}
+                </span>
+                <ChevronDown 
+                  className={`w-4 h-4 text-[#1D2743] transition-transform duration-200 ease-out shrink-0 group-hover:text-[#111827] ${
+                    isAccessoryOpen ? 'rotate-180' : ''
+                  }`} 
+                />
+              </button>
+
+              {/* Dropdown Menu Options matching website palette */}
+              {isAccessoryOpen && (
+                <div 
+                  className="absolute top-full left-0 right-0 mt-1 bg-[#FAF8F5] border border-[#D8D2C2] shadow-xl z-30 max-h-60 overflow-y-auto divide-y divide-[#EFECE6] focus:outline-none animate-fadeIn"
+                  role="listbox"
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFormData(prev => ({ ...prev, accessories: '' }));
+                      setIsAccessoryOpen(false);
+                    }}
+                    className={`w-full text-left px-4 py-3 text-xs flex items-center justify-between transition-colors cursor-pointer ${
+                      !formData.accessories
+                        ? 'bg-[#1D2743] text-[#F1E7CC] font-semibold'
+                        : 'text-charcoal-700 hover:bg-[#EFECE6] hover:text-[#1D2743]'
+                    }`}
+                  >
+                    <span>Select accessories...</span>
+                    {!formData.accessories && <Check className="w-3.5 h-3.5 text-[#F1E7CC]" />}
+                  </button>
+
+                  {accessoryOptions.map(opt => {
+                    const isSelected = formData.accessories === opt;
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          setFormData(prev => ({ ...prev, accessories: opt }));
+                          setIsAccessoryOpen(false);
+                        }}
+                        className={`w-full text-left px-4 py-3 text-xs flex items-center justify-between transition-colors cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#1D2743] text-[#F1E7CC] font-semibold'
+                            : 'text-charcoal-800 hover:bg-[#EFECE6] hover:text-[#1D2743]'
+                        }`}
+                      >
+                        <span className="truncate pr-2">{opt}</span>
+                        {isSelected && <Check className="w-3.5 h-3.5 text-[#F1E7CC] shrink-0" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* 6. Describe your idea */}
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2">
+              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">6</span>
               <h3 className="font-serif text-xl text-charcoal-900 font-normal">
                 Describe your idea
               </h3>
@@ -402,26 +494,6 @@ export default function CustomFurniturePage() {
               onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
               className="w-full bg-white border border-[#D8D2C2] px-4 py-3.5 text-xs text-charcoal-800 focus:outline-none focus:border-[#1D2743] leading-relaxed font-light"
             />
-          </div>
-
-          {/* 6. Choice of accessories */}
-          <div className="space-y-3">
-            <div className="flex items-center space-x-2">
-              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">6</span>
-              <h3 className="font-serif text-xl text-charcoal-900 font-normal">
-                Choice of accessories
-              </h3>
-            </div>
-            <select
-              value={formData.accessories}
-              onChange={(e) => setFormData(prev => ({ ...prev, accessories: e.target.value }))}
-              className="w-full bg-white border border-[#D8D2C2] px-4 py-3.5 text-xs text-charcoal-800 focus:outline-none focus:border-[#1D2743] cursor-pointer"
-            >
-              <option value="">Select accessories...</option>
-              {accessoryOptions.map(opt => (
-                <option key={opt} value={opt}>{opt}</option>
-              ))}
-            </select>
           </div>
 
           {/* 7. Upload inspiration image — Both Possibilities */}
