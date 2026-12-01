@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useStore } from '../context/StoreContext';
 import { 
   Upload, 
@@ -12,10 +12,10 @@ import {
   MessageSquare,
   ArrowRight,
   Check,
-  ChevronRight,
-  ChevronDown
+  ChevronRight
 } from 'lucide-react';
 import { PREVIOUS_CUSTOM_WORKS } from '../data/products';
+import FormDropdown from './FormDropdown';
 
 export default function CustomFurniturePage() {
   const { customQuotePreFill, setCustomQuotePreFill, showToast, navigateTo } = useStore();
@@ -36,26 +36,13 @@ export default function CustomFurniturePage() {
     name: '',
     phone: '',
     email: '',
-    city: 'Cairo (New Cairo / Maadi / Zamalek)',
+    city: 'New Cairo / 5th Settlement',
     imagePreview: null,
     selectedCustomWorkTitle: ''
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [ticketId, setTicketId] = useState('');
-  const [isAccessoryOpen, setIsAccessoryOpen] = useState(false);
-  const accessoryDropdownRef = useRef(null);
-
-  // Close accessories dropdown on outside click
-  useEffect(() => {
-    function handleClickOutside(event) {
-      if (accessoryDropdownRef.current && !accessoryDropdownRef.current.contains(event.target)) {
-        setIsAccessoryOpen(false);
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
 
   // Handle prefill if directed from product page
   useEffect(() => {
@@ -109,6 +96,16 @@ export default function CustomFurniturePage() {
     'Brushed Brass & Champagne Bronze Handles',
     'Smoked / Fluted Glass Inserts',
     'Custom Storage Dividers & Trays'
+  ];
+
+  const cityOptions = [
+    { value: 'New Cairo / 5th Settlement', label: 'New Cairo / 5th Settlement' },
+    { value: 'Sheikh Zayed / 6th October', label: 'Sheikh Zayed / 6th October' },
+    { value: 'Maadi / Zamalek / Garden City', label: 'Maadi / Zamalek / Garden City' },
+    { value: 'Heliopolis / Nasr City', label: 'Heliopolis / Nasr City' },
+    { value: 'Alexandria', label: 'Alexandria' },
+    { value: 'North Coast (Sahel) / Gouna', label: 'North Coast (Sahel) / El Gouna' },
+    { value: 'Other Egypt Governorate', label: 'Other Egypt Governorate' }
   ];
 
   const handleImageUpload = (e) => {
@@ -165,7 +162,7 @@ export default function CustomFurniturePage() {
       name: '',
       phone: '',
       email: '',
-      city: 'Cairo (New Cairo / Maadi / Zamalek)',
+      city: 'New Cairo / 5th Settlement',
       imagePreview: null,
       selectedCustomWorkTitle: ''
     });
@@ -370,15 +367,11 @@ export default function CustomFurniturePage() {
                   Preferred material
                 </h3>
               </div>
-              <select
+              <FormDropdown
                 value={formData.material}
-                onChange={(e) => setFormData(prev => ({ ...prev, material: e.target.value }))}
-                className="w-full bg-white border border-[#D8D2C2] px-4 py-3.5 text-xs text-charcoal-800 focus:outline-none focus:border-[#1D2743] cursor-pointer"
-              >
-                {materials.map(m => (
-                  <option key={m} value={m}>{m}</option>
-                ))}
-              </select>
+                onChange={(val) => setFormData(prev => ({ ...prev, material: val }))}
+                options={materials}
+              />
             </div>
 
             {/* Preferred finish/color */}
@@ -389,15 +382,11 @@ export default function CustomFurniturePage() {
                   Preferred finish / color
                 </h3>
               </div>
-              <select
+              <FormDropdown
                 value={formData.finish}
-                onChange={(e) => setFormData(prev => ({ ...prev, finish: e.target.value }))}
-                className="w-full bg-white border border-[#D8D2C2] px-4 py-3.5 text-xs text-charcoal-800 focus:outline-none focus:border-[#1D2743] cursor-pointer"
-              >
-                {finishes.map(f => (
-                  <option key={f} value={f}>{f}</option>
-                ))}
-              </select>
+                onChange={(val) => setFormData(prev => ({ ...prev, finish: val }))}
+                options={finishes}
+              />
             </div>
           </div>
 
@@ -409,74 +398,13 @@ export default function CustomFurniturePage() {
                 Choice of accessories
               </h3>
             </div>
-            
-            {/* Themed Dropdown matching the Prime Wood Arthouse Warm Cream & Navy aesthetic */}
-            <div className="relative" ref={accessoryDropdownRef}>
-              <button
-                type="button"
-                onClick={() => setIsAccessoryOpen(prev => !prev)}
-                className="w-full bg-[#FAF8F5] border border-[#D8D2C2] hover:border-[#1D2743] px-4 py-3.5 text-xs text-left flex items-center justify-between transition-all duration-200 focus:outline-none focus:border-[#1D2743] focus:ring-1 focus:ring-[#1D2743] cursor-pointer shadow-2xs group"
-                aria-haspopup="listbox"
-                aria-expanded={isAccessoryOpen}
-              >
-                <span className={formData.accessories ? "text-charcoal-900 font-medium tracking-wide" : "text-charcoal-400 font-light"}>
-                  {formData.accessories || "Select accessories..."}
-                </span>
-                <ChevronDown 
-                  className={`w-4 h-4 text-[#1D2743] transition-transform duration-200 ease-out shrink-0 group-hover:text-[#111827] ${
-                    isAccessoryOpen ? 'rotate-180' : ''
-                  }`} 
-                />
-              </button>
-
-              {/* Dropdown Menu Options matching website palette */}
-              {isAccessoryOpen && (
-                <div 
-                  className="absolute top-full left-0 right-0 mt-1 bg-[#FAF8F5] border border-[#D8D2C2] shadow-xl z-30 max-h-60 overflow-y-auto divide-y divide-[#EFECE6] focus:outline-none animate-fadeIn"
-                  role="listbox"
-                >
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFormData(prev => ({ ...prev, accessories: '' }));
-                      setIsAccessoryOpen(false);
-                    }}
-                    className={`w-full text-left px-4 py-3 text-xs flex items-center justify-between transition-colors cursor-pointer ${
-                      !formData.accessories
-                        ? 'bg-[#1D2743] text-[#F1E7CC] font-semibold'
-                        : 'text-charcoal-700 hover:bg-[#EFECE6] hover:text-[#1D2743]'
-                    }`}
-                  >
-                    <span>Select accessories...</span>
-                    {!formData.accessories && <Check className="w-3.5 h-3.5 text-[#F1E7CC]" />}
-                  </button>
-
-                  {accessoryOptions.map(opt => {
-                    const isSelected = formData.accessories === opt;
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        role="option"
-                        aria-selected={isSelected}
-                        onClick={() => {
-                          setFormData(prev => ({ ...prev, accessories: opt }));
-                          setIsAccessoryOpen(false);
-                        }}
-                        className={`w-full text-left px-4 py-3 text-xs flex items-center justify-between transition-colors cursor-pointer ${
-                          isSelected
-                            ? 'bg-[#1D2743] text-[#F1E7CC] font-semibold'
-                            : 'text-charcoal-800 hover:bg-[#EFECE6] hover:text-[#1D2743]'
-                        }`}
-                      >
-                        <span className="truncate pr-2">{opt}</span>
-                        {isSelected && <Check className="w-3.5 h-3.5 text-[#F1E7CC] shrink-0" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+            <FormDropdown
+              value={formData.accessories}
+              onChange={(val) => setFormData(prev => ({ ...prev, accessories: val }))}
+              options={accessoryOptions}
+              placeholder="Select accessories..."
+              includePlaceholderOption
+            />
           </div>
 
           {/* 6. Describe your idea */}
@@ -737,19 +665,12 @@ export default function CustomFurniturePage() {
                 <label className="block text-[11px] uppercase tracking-wider text-charcoal-600 mb-1">
                   Location / Area
                 </label>
-                <select
+                <FormDropdown
                   value={formData.city}
-                  onChange={(e) => setFormData(prev => ({ ...prev, city: e.target.value }))}
-                  className="w-full bg-white border border-[#D8D2C2] px-4 py-3 text-xs text-charcoal-800 focus:outline-none focus:border-[#1D2743] cursor-pointer"
-                >
-                  <option value="New Cairo / 5th Settlement">New Cairo / 5th Settlement</option>
-                  <option value="Sheikh Zayed / 6th October">Sheikh Zayed / 6th October</option>
-                  <option value="Maadi / Zamalek / Garden City">Maadi / Zamalek / Garden City</option>
-                  <option value="Heliopolis / Nasr City">Heliopolis / Nasr City</option>
-                  <option value="Alexandria">Alexandria</option>
-                  <option value="North Coast (Sahel) / Gouna">North Coast (Sahel) / El Gouna</option>
-                  <option value="Other Egypt Governorate">Other Egypt Governorate</option>
-                </select>
+                  onChange={(val) => setFormData(prev => ({ ...prev, city: val }))}
+                  options={cityOptions}
+                  paddingClass="px-4 py-3"
+                />
               </div>
             </div>
           </div>
