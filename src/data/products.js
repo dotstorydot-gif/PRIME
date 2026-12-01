@@ -1265,7 +1265,7 @@ export const INSTAGRAM_POSTS = [
   {
     id: 'ig-6',
     image: '/images/products/image7.png',
-    caption: 'Bespoke Prime Vista Dressing Room with glass doors and internal LED lighting — EGP 24,500 / m².',
+    caption: 'Bespoke Prime Vista Dressing Room with glass doors and internal LED lighting — Price based on m².',
     tag: 'Prime Vista Dressing'
   }
 ];

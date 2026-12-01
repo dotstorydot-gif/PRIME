@@ -127,18 +127,18 @@ export default function WishlistDrawer() {
                     </div>
 
                     <p className="font-sans text-xs font-semibold text-charcoal-900 mt-1">
-                      {formatEGP(item.price, item.priceUnit)}
+                      {item.priceDisplay || formatEGP(item.price, item.priceUnit)}
                     </p>
                   </div>
 
-                  {/* Move to bag button */}
+                  {/* Move to bag / Request quote button */}
                   <div className="flex items-center space-x-3 mt-3">
                     <button
-                      onClick={() => handleMoveToBag(item)}
+                      onClick={() => (item.isCustomized || !item.price ? handleProductClick(item.id) : handleMoveToBag(item))}
                       className="flex-1 py-2 px-3 bg-[#1D2743] text-[#F1E7CC] hover:bg-[#141B2E] text-[11px] uppercase tracking-widest font-medium transition-colors flex items-center justify-center space-x-1.5"
                     >
                       <ShoppingBag className="w-3.5 h-3.5" />
-                      <span>Add to Bag</span>
+                      <span>{item.isCustomized || !item.price ? 'Request Quote' : 'Add to Bag'}</span>
                     </button>
 
                     <button

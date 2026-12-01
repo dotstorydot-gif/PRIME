@@ -113,6 +113,11 @@ export default function SearchModal() {
                       <div>
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className="text-[10px] uppercase tracking-wider text-[#1d2743] font-bold">{p.category}</span>
+                          {p.isCustomized && (
+                            <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.2 bg-[#1D2743] text-[#F1E7CC] font-semibold rounded-sm">
+                              Customized
+                            </span>
+                          )}
                           {p.tag && (
                             <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.2 bg-sand-200/80 text-[#1d2743] font-medium border border-sand-300 rounded-sm">
                               {p.tag}
@@ -125,7 +130,7 @@ export default function SearchModal() {
                           )}
                         </div>
                         <h4 className="font-serif text-base text-charcoal-900 group-hover:text-[#1d2743] transition-colors">{p.name}</h4>
-                        <span className="text-xs font-semibold text-charcoal-700">{formatEGP(p.price, p.priceUnit)}</span>
+                        <span className="text-xs font-semibold text-charcoal-700">{p.priceDisplay || formatEGP(p.price, p.priceUnit)}</span>
                       </div>
                     </div>
                     <ArrowRight className="w-4 h-4 text-charcoal-400 group-hover:translate-x-1 transition-transform" />

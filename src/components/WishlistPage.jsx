@@ -142,14 +142,21 @@ export default function WishlistPage() {
             {/* Info and Actions */}
             <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
               <div onClick={() => viewProduct(product.id)} className="cursor-pointer">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-wood-500 font-semibold block mb-1">
-                  {product.category}
-                </span>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-wood-500 font-semibold">
+                    {product.category}
+                  </span>
+                  {product.isCustomized && (
+                    <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1D2743] text-[#F1E7CC] font-semibold">
+                      Customized
+                    </span>
+                  )}
+                </div>
                 <h3 className="font-serif text-xl text-charcoal-900 font-normal group-hover:text-[#1D2743] transition-colors">
                   {product.name}
                 </h3>
                 <p className="text-sm font-sans font-semibold text-charcoal-900 mt-1">
-                  {formatEGP(product.price)}
+                  {product.priceDisplay || formatEGP(product.price, product.priceUnit)}
                 </p>
                 <p className="text-xs text-charcoal-500 font-light line-clamp-2 mt-2 leading-relaxed">
                   {product.tagline || product.description}
@@ -160,11 +167,11 @@ export default function WishlistPage() {
               <div className="pt-2 border-t border-[#D8D2C2] flex items-center space-x-3">
                 <button
                   type="button"
-                  onClick={() => addToCart(product)}
+                  onClick={() => (product.isCustomized || !product.price ? viewProduct(product.id) : addToCart(product))}
                   className="flex-1 py-3 bg-[#1D2743] text-[#F1E7CC] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#141B2E] transition-colors flex items-center justify-center space-x-2"
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
-                  <span>Add to Bag</span>
+                  <span>{product.isCustomized || !product.price ? 'Request Quote' : 'Add to Bag'}</span>
                 </button>
 
                 <button
