@@ -217,6 +217,8 @@ export function StoreProvider({ children }) {
     }
     if (params.customPreFill) {
       setCustomQuotePreFill(params.customPreFill);
+    } else if (page === 'custom') {
+      setCustomQuotePreFill(null);
     }
 
     setPreviousPage(currentPage);

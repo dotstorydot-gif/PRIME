@@ -51,8 +51,22 @@ export default function CustomFurniturePage() {
         ...prev,
         pieceType: customQuotePreFill.pieceType || 'Kitchen & Pantry Suite',
         description: customQuotePreFill.notes || '',
-        material: customQuotePreFill.preferredMaterial || 'American White Oak (Kiln-Dried)'
+        material: customQuotePreFill.preferredMaterial || 'American White Oak (Kiln-Dried)',
+        imagePreview: customQuotePreFill.productImage || prev.imagePreview,
+        selectedCustomWorkTitle: customQuotePreFill.productName || prev.selectedCustomWorkTitle
       }));
+
+      // If this product matches an existing custom portfolio item, highlight it too
+      if (customQuotePreFill.productImage || customQuotePreFill.productName) {
+        const matchingWork = PREVIOUS_CUSTOM_WORKS.find(
+          w =>
+            (customQuotePreFill.productImage && w.image === customQuotePreFill.productImage) ||
+            (customQuotePreFill.productName && w.title.toLowerCase() === customQuotePreFill.productName.toLowerCase())
+        );
+        if (matchingWork) {
+          setSelectedPreviousWorkId(matchingWork.id);
+        }
+      }
     }
   }, [customQuotePreFill]);
 
@@ -120,6 +134,7 @@ export default function CustomFurniturePage() {
   const handleRemoveImage = () => {
     setFormData(prev => ({ ...prev, imagePreview: null, selectedCustomWorkTitle: '' }));
     setSelectedPreviousWorkId(null);
+    setCustomQuotePreFill(null);
   };
 
   const handleSelectWork = (work) => {
@@ -233,6 +248,9 @@ export default function CustomFurniturePage() {
           </p>
 
           <div className="bg-[#F0EDE6] p-4 text-xs text-charcoal-700 text-left mb-8 space-y-1">
+            {formData.selectedCustomWorkTitle && (
+              <p><strong>Reference Product:</strong> {formData.selectedCustomWorkTitle}</p>
+            )}
             <p><strong>Piece Requested:</strong> {formData.pieceType}</p>
             <p><strong>Wood & Finish:</strong> {formData.material} — {formData.finish}</p>
             {formData.accessories && <p><strong>Accessories:</strong> {formData.accessories}</p>}
@@ -243,7 +261,7 @@ export default function CustomFurniturePage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href={`https://wa.me/201222935556?text=${encodeURIComponent(
-                `Hello Prime Wooden Work, I just submitted custom request #${ticketId} for a ${formData.pieceType}.`
+                `Hello Prime Wooden Work, I just submitted custom request #${ticketId} for a ${formData.pieceType}${formData.selectedCustomWorkTitle ? ` (Reference: ${formData.selectedCustomWorkTitle})` : ''}.`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -274,6 +292,46 @@ export default function CustomFurniturePage() {
               Submit Your Custom Woodwork Requirements
             </h2>
           </div>
+
+          {/* Pre-Selected Reference Product Banner (when arriving from a product page or selecting a reference) */}
+          {formData.imagePreview && (
+            <div className="bg-white border border-[#D8D2C2] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+              <div className="flex items-center space-x-4">
+                <img
+                  src={formData.imagePreview}
+                  alt={formData.selectedCustomWorkTitle || 'Selected Reference'}
+                  className="w-20 h-20 object-cover border border-[#E9E2D5] shrink-0"
+                />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] uppercase tracking-[0.2em] px-2 py-0.5 bg-[#1D2743] text-[#F1E7CC] font-semibold rounded-sm">
+                      Selected Reference
+                    </span>
+                    {customQuotePreFill?.productCategory && (
+                      <span className="text-[10px] uppercase tracking-wider text-charcoal-500 font-medium">
+                        {customQuotePreFill.productCategory}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="font-serif text-lg sm:text-xl text-charcoal-900 font-medium">
+                    {formData.selectedCustomWorkTitle || 'Custom Reference Piece'}
+                  </h3>
+                  <p className="text-xs text-charcoal-500 font-light">
+                    Customizing based on this piece — adjust dimensions, timber, finish, or accessories below.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleRemoveImage}
+                className="self-start sm:self-center inline-flex items-center space-x-1.5 px-3 py-1.5 border border-[#D8D2C2] text-[11px] uppercase tracking-wider text-charcoal-600 hover:border-[#1D2743] hover:text-[#1D2743] transition-colors shrink-0 cursor-pointer"
+                title="Remove reference product"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Remove</span>
+              </button>
+            </div>
+          )}
 
           {/* 1. What are you looking for? */}
           <div className="space-y-4">

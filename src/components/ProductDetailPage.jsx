@@ -99,12 +99,55 @@ export default function ProductDetailPage() {
   };
 
   const handleCustomize = () => {
+    const tagLower = (product.tag || '').toLowerCase();
+    const b2bLower = (product.b2bTag || '').toLowerCase();
+    const catId = (product.categoryId || '').toLowerCase();
+
+    let mappedPieceType = 'Other Bespoke Commission';
+    if (tagLower.includes('kitchen')) {
+      mappedPieceType = 'Kitchen & Pantry Suite';
+    } else if (tagLower.includes('living')) {
+      mappedPieceType = 'Living Room & Wall Paneling';
+    } else if (tagLower.includes('under-stair')) {
+      mappedPieceType = 'Under-Stair Joinery & Storage';
+    } else if (tagLower.includes('bespoke joinery') || b2bLower.includes('glass')) {
+      mappedPieceType = 'Bespoke Glass & Wood Partition';
+    } else if (tagLower.includes('dining')) {
+      mappedPieceType = 'Dining table';
+    } else if (tagLower.includes('coffee') || tagLower.includes('side table') || tagLower.includes('nesting')) {
+      mappedPieceType = 'Coffee table';
+    } else if (catId === 'consoles' || tagLower.includes('console') || tagLower.includes('buffet') || tagLower.includes('sideboard')) {
+      mappedPieceType = 'Console & Sideboard';
+    } else if (tagLower.includes('dressing') || tagLower.includes('wardrobe')) {
+      mappedPieceType = 'Dressing Room / Walk-in Closet';
+    } else if (catId === 'beds' || catId === 'night-stands') {
+      mappedPieceType = 'Bed & Nightstands';
+    } else if (catId === 'doors-millwork') {
+      mappedPieceType = 'Architectural Ceiling & Doors';
+    } else if (catId === 'storage' || catId === 'tv-units' || catId === 'dressers') {
+      mappedPieceType = 'Cabinet / Credenza';
+    }
+
+    const timberMap = {
+      oak: 'American White Oak (Kiln-Dried)',
+      walnut: 'European Walnut (Rich Grain)',
+      blackened: 'Blackened Solid Ash / Oak',
+      beech: 'Egyptian Beech (Fine Local Hardwood)'
+    };
+    const mappedMaterial = timberMap[(product.timber || '').toLowerCase()] || 'American White Oak (Kiln-Dried)';
+
     navigateTo('custom', {
       customPreFill: {
-        pieceType: product.category,
-        dimensions: product.dimensions?.standard || 'Custom Request',
-        preferredMaterial: selectedFinish,
-        notes: `Inspired by ${product.name}. Requesting tailored measurements and adjustments.`
+        productId: product.id,
+        productName: product.name,
+        productCategory: product.category,
+        productImage: activeImage || product.primaryImage,
+        pieceType: mappedPieceType,
+        dimensions: product.dimensions?.standard || selectedSize || 'Custom Request',
+        preferredMaterial: mappedMaterial,
+        selectedFinish,
+        selectedSize,
+        notes: `Reference product: ${product.name} (${product.category}). Preferred finish: ${selectedFinish}${selectedSize ? `, Size: ${selectedSize}` : ''}. Requesting tailored measurements and adjustments.`
       }
     });
   };
