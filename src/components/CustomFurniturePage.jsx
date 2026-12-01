@@ -204,6 +204,9 @@ export default function CustomFurniturePage() {
     return true;
   });
 
+  // When arriving from a specific product page with that product selected as reference
+  const hasProductReference = Boolean(customQuotePreFill?.productName && formData.imagePreview);
+
   return (
     <div>
       {/* Editorial Luxury Header Banner in Prime Navy */}
@@ -333,40 +336,44 @@ export default function CustomFurniturePage() {
             </div>
           )}
 
-          {/* 1. What are you looking for? */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">1</span>
-              <h3 className="font-serif text-xl sm:text-2xl text-charcoal-900 font-normal">
-                What are you looking for?
-              </h3>
+          {/* 1. What are you looking for? (hidden when customizing an already-selected product reference) */}
+          {!hasProductReference && (
+            <div className="space-y-4">
+              <div className="flex items-center space-x-2">
+                <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">1</span>
+                <h3 className="font-serif text-xl sm:text-2xl text-charcoal-900 font-normal">
+                  What are you looking for?
+                </h3>
+              </div>
+              
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {pieceTypes.map((type) => {
+                  const isSelected = formData.pieceType === type;
+                  return (
+                    <button
+                      type="button"
+                      key={type}
+                      onClick={() => setFormData(prev => ({ ...prev, pieceType: type }))}
+                      className={`p-3.5 text-xs text-left tracking-wide transition-all border ${
+                        isSelected 
+                          ? 'border-[#1D2743] bg-[#1D2743] font-semibold text-[#F1E7CC]' 
+                          : 'border-[#E9E2D5] bg-white text-charcoal-600 hover:border-[#1D2743]'
+                      }`}
+                    >
+                      {type}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {pieceTypes.map((type) => {
-                const isSelected = formData.pieceType === type;
-                return (
-                  <button
-                    type="button"
-                    key={type}
-                    onClick={() => setFormData(prev => ({ ...prev, pieceType: type }))}
-                    className={`p-3.5 text-xs text-left tracking-wide transition-all border ${
-                      isSelected 
-                        ? 'border-[#1D2743] bg-[#1D2743] font-semibold text-[#F1E7CC]' 
-                        : 'border-[#E9E2D5] bg-white text-charcoal-600 hover:border-[#1D2743]'
-                    }`}
-                  >
-                    {type}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          )}
 
           {/* 2. Approximate dimensions */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
-              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">2</span>
+              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">
+                {hasProductReference ? 1 : 2}
+              </span>
               <h3 className="font-serif text-xl sm:text-2xl text-charcoal-900 font-normal">
                 Approximate dimensions (cm)
               </h3>
@@ -420,7 +427,9 @@ export default function CustomFurniturePage() {
             {/* Preferred Material */}
             <div className="space-y-3">
               <div className="flex items-center space-x-2">
-                <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">3</span>
+                <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">
+                  {hasProductReference ? 2 : 3}
+                </span>
                 <h3 className="font-serif text-xl text-charcoal-900 font-normal">
                   Preferred material
                 </h3>
@@ -435,7 +444,9 @@ export default function CustomFurniturePage() {
             {/* Preferred finish/color */}
             <div className="space-y-3">
               <div className="flex items-center space-x-2">
-                <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">4</span>
+                <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">
+                  {hasProductReference ? 3 : 4}
+                </span>
                 <h3 className="font-serif text-xl text-charcoal-900 font-normal">
                   Preferred finish / color
                 </h3>
@@ -451,7 +462,9 @@ export default function CustomFurniturePage() {
           {/* 5. Choice of accessories */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">5</span>
+              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">
+                {hasProductReference ? 4 : 5}
+              </span>
               <h3 className="font-serif text-xl text-charcoal-900 font-normal">
                 Choice of accessories
               </h3>
@@ -468,7 +481,9 @@ export default function CustomFurniturePage() {
           {/* 6. Describe your idea */}
           <div className="space-y-3">
             <div className="flex items-center space-x-2">
-              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">6</span>
+              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">
+                {hasProductReference ? 5 : 6}
+              </span>
               <h3 className="font-serif text-xl text-charcoal-900 font-normal">
                 Describe your idea
               </h3>
@@ -482,7 +497,8 @@ export default function CustomFurniturePage() {
             />
           </div>
 
-          {/* 7. Upload inspiration image — Both Possibilities */}
+          {/* 7. Upload inspiration image — hidden when a product is already selected as reference */}
+          {!hasProductReference && (
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
               <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">7</span>
@@ -666,11 +682,14 @@ export default function CustomFurniturePage() {
               </label>
             )}
           </div>
+          )}
 
           {/* 8. Contact information */}
           <div className="space-y-4 pt-4 border-t border-[#E9E2D5]">
             <div className="flex items-center space-x-2">
-              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">8</span>
+              <span className="w-6 h-6 rounded-full bg-[#1D2743] text-[#F1E7CC] text-xs flex items-center justify-center font-medium">
+                {hasProductReference ? 6 : 8}
+              </span>
               <h3 className="font-serif text-xl sm:text-2xl text-charcoal-900 font-normal">
                 Contact information
               </h3>
