@@ -21,7 +21,7 @@ export const PRODUCTS = [
     leadTime: "3 \u2013 4 Weeks",
     delivery: "White-glove delivery and bedroom installation across Greater Cairo, Giza, and North Coast.",
     finishes: [{"name": "Plywood & Natural Oak", "hex": "#D7C4A5"}, {"name": "Warm Boucl\u00e9 & Oak", "hex": "#E5DDD0"}, {"name": "Smoked Walnut Trim", "hex": "#533C29"}],
-    sizes: ["180 x 200 cm (Queen/King Standard)", "200 x 200 cm (Super King)", "Custom Dimensions"],
+    sizes: ["180 x 200 cm (Queen/King Standard)", "200 x 200 cm (Super King)"],
     primaryImage: "/images/products/image1.jpg",
     secondaryImage: "/images/products/image1.jpg",
     gallery: ["/images/products/image1.jpg"]
@@ -48,7 +48,7 @@ export const PRODUCTS = [
     leadTime: "3 \u2013 4 Weeks",
     delivery: "Delivered fully assembled with anti-tip wall anchoring hardware.",
     finishes: [{"name": "Natural Oak Veneer", "hex": "#D7C4A5"}, {"name": "Smoked Walnut", "hex": "#533C29"}],
-    sizes: ["Standard Highboard", "Custom Dimensions"],
+    sizes: ["Standard Highboard"],
     primaryImage: "/images/products/image13.png",
     secondaryImage: "/images/products/image13.png",
     gallery: ["/images/products/image13.png"]
@@ -102,7 +102,7 @@ export const PRODUCTS = [
     leadTime: "3 \u2013 4 Weeks",
     delivery: "Delivered fully assembled with soft-close drawers and leveling.",
     finishes: [{"name": "Solid European Oak", "hex": "#D7C4A5"}, {"name": "Smoked Walnut", "hex": "#533C29"}],
-    sizes: ["150 cm Standard", "180 cm Large", "Custom Dimensions"],
+    sizes: ["150 cm Standard", "180 cm Large"],
     primaryImage: "/images/products/image21.jpg",
     secondaryImage: "/images/products/image21.jpg",
     gallery: ["/images/products/image21.jpg"]
@@ -129,7 +129,7 @@ export const PRODUCTS = [
     leadTime: "3 \u2013 4 Weeks",
     delivery: "Includes mounting template and heavy-duty concealed wall brackets.",
     finishes: [{"name": "Natural White Oak", "hex": "#D7C4A5"}, {"name": "Smoked Walnut", "hex": "#533C29"}],
-    sizes: ["200 cm Standard", "240 cm Custom"],
+    sizes: ["200 cm Standard", "240 cm Large"],
     primaryImage: "/images/products/image15.png",
     secondaryImage: "/images/products/image15.png",
     gallery: ["/images/products/image15.png"]
@@ -156,7 +156,7 @@ export const PRODUCTS = [
     leadTime: "3 – 4 Weeks",
     delivery: "Full bedroom white-glove setup, assembly and headboard leveling included.",
     finishes: [{"name": "Warm Oat Fabric & Oak", "hex": "#DDD4C4"}, {"name": "Cream Bouclé & Oak", "hex": "#EAE3D5"}, {"name": "Smoked Walnut Frame", "hex": "#533C29"}],
-    sizes: ["180 x 200 cm (Queen/King)", "200 x 200 cm (Super King)", "180 x 200 cm + End-of-Bed Bench", "Custom Dimensions"],
+    sizes: ["180 x 200 cm (Queen/King)", "200 x 200 cm (Super King)", "180 x 200 cm + End-of-Bed Bench"],
     primaryImage: "/images/products/image29.png",
     secondaryImage: "/images/products/image24.png",
     gallery: [
@@ -187,7 +187,7 @@ export const PRODUCTS = [
     leadTime: "2 \u2013 3 Weeks",
     delivery: "White-glove delivery across Cairo and Giza.",
     finishes: [{"name": "Cobalt Blue Beech Wood", "hex": "#2B4C7E"}, {"name": "Natural Beech Wood", "hex": "#C8A986"}, {"name": "Matte Blackened Ash", "hex": "#262423"}],
-    sizes: ["120 cm Standard", "140 cm Custom"],
+    sizes: ["120 cm Standard", "140 cm Large"],
     primaryImage: "/images/products/image31.png",
     secondaryImage: "/images/products/image31.png",
     gallery: ["/images/products/image31.png"]
@@ -214,7 +214,7 @@ export const PRODUCTS = [
     leadTime: "2 – 3 Weeks",
     delivery: "Delivered fully assembled with white-glove entryway placement and leveling.",
     finishes: [{"name": "Rich Warm Oak", "hex": "#C8A986"}, {"name": "Natural White Oak", "hex": "#D7C4A5"}, {"name": "Smoked Walnut", "hex": "#533C29"}],
-    sizes: ["140 cm (Standard Entryway)", "180 cm (Large)", "Custom Dimensions"],
+    sizes: ["140 cm (Standard Entryway)", "180 cm (Large)"],
     primaryImage: "/images/products/image17.jpg",
     secondaryImage: "/images/products/image6.png",
     gallery: ["/images/products/image17.jpg", "/images/products/image6.png"]
@@ -486,7 +486,7 @@ export const PRODUCTS = [
     leadTime: "3 \u2013 4 Weeks",
     delivery: "Delivered assembled with white-glove placement.",
     finishes: [{"name": "Natural Oak", "hex": "#D7C4A5"}, {"name": "Smoked Walnut", "hex": "#533C29"}],
-    sizes: ["160 cm", "180 cm", "Custom"],
+    sizes: ["160 cm", "180 cm"],
     primaryImage: "/images/products/image10.png",
     secondaryImage: "/images/products/image10.png",
     gallery: ["/images/products/image10.png"]
@@ -514,7 +514,7 @@ export const PRODUCTS = [
     leadTime: "3 \u2013 4 Weeks",
     delivery: "Precision wall mounting and hidden cable management installation.",
     finishes: [{"name": "Smoked Oak & Charcoal Backpanel", "hex": "#4A3525"}, {"name": "Natural White Oak & Warm White", "hex": "#D7C4A5"}],
-    sizes: ["220 cm", "260 cm", "Custom"],
+    sizes: ["220 cm", "260 cm"],
     primaryImage: "/images/products/image36.png",
     secondaryImage: "/images/products/image36.png",
     gallery: ["/images/products/image36.png"]
@@ -541,7 +541,7 @@ export const PRODUCTS = [
     leadTime: "3 \u2013 4 Weeks",
     delivery: "Delivered fully assembled with white-glove placement.",
     finishes: [{"name": "Smoked Walnut & Satin Brass", "hex": "#533C29"}, {"name": "Natural White Oak & Brass", "hex": "#D7C4A5"}],
-    sizes: ["190 cm Standard", "Custom"],
+    sizes: ["190 cm Standard"],
     primaryImage: "/images/products/image3.jpg",
     secondaryImage: "/images/products/image3.jpg",
     gallery: ["/images/products/image3.jpg"]
@@ -595,7 +595,7 @@ export const PRODUCTS = [
     leadTime: "3 \u2013 4 Weeks",
     delivery: "White-glove delivery and room assembly included.",
     finishes: [{"name": "Natural Oak & Cream Boucl\u00e9", "hex": "#EAE3D5"}, {"name": "Walnut & Beige Linen", "hex": "#533C29"}],
-    sizes: ["180 x 200 cm (Queen/King)", "200 x 200 cm (Super King)", "Custom Dimensions"],
+    sizes: ["180 x 200 cm (Queen/King)", "200 x 200 cm (Super King)"],
     primaryImage: "/images/products/image22.png",
     secondaryImage: "/images/products/image22.png",
     gallery: ["/images/products/image22.png"]
@@ -678,7 +678,7 @@ export const PRODUCTS = [
     leadTime: "4 – 5 Weeks",
     delivery: "White-glove dining room delivery, precision assembly and chair placement.",
     finishes: [{"name": "Warm Smoked Walnut", "hex": "#533C29"}, {"name": "European Natural Oak", "hex": "#D7C4A5"}],
-    sizes: ["Complete Suite with 10 Chairs (260 cm)", "Table Only · 8-10 Seats (260 cm)", "Custom Dimensions"],
+    sizes: ["Complete Suite with 10 Chairs (260 cm)", "Table Only · 8-10 Seats (260 cm)"],
     primaryImage: "/images/products/image5.jpg",
     secondaryImage: "/images/products/image8.jpg",
     gallery: [
@@ -708,7 +708,7 @@ export const PRODUCTS = [
     leadTime: "3 \u2013 5 Weeks",
     delivery: "Door frame installation, precision hinging, and handle fitting.",
     finishes: [{"name": "Natural Oak Grain", "hex": "#D7C4A5"}, {"name": "Dark Walnut Stain", "hex": "#4A3525"}],
-    sizes: ["Standard (90x220)", "High Ceiling (100x240)", "Custom Framing"],
+    sizes: ["Standard (90x220)", "High Ceiling (100x240)"],
     primaryImage: "/images/products/image25.png",
     secondaryImage: "/images/products/image25.png",
     gallery: ["/images/products/image25.png"]
@@ -934,7 +934,7 @@ export const PRODUCTS = [
     leadTime: "3 – 4 Weeks",
     delivery: "White-glove delivery and assembly included.",
     finishes: [{"name": "Natural Oak", "hex": "#D7C4A5"}, {"name": "Dark Walnut", "hex": "#4A3525"}],
-    sizes: ["Custom Dimensions (Per m²)"],
+    sizes: ["Custom Layout (Per m²)"],
     primaryImage: "/images/products/image11.png",
     secondaryImage: "/images/products/image11.png",
     gallery: ["/images/products/image11.png"]
@@ -963,7 +963,7 @@ export const PRODUCTS = [
     leadTime: "4 – 6 Weeks",
     delivery: "On-site carpentry installation by Prime master craftsmen in Greater Cairo.",
     finishes: [{"name": "Natural White Oak", "hex": "#D7C4A5"}, {"name": "Smoked Oak", "hex": "#533C29"}],
-    sizes: ["Custom Site Dimensions (Per m²)"],
+    sizes: ["Custom Layout (Per m²)"],
     primaryImage: "/images/products/image39.jpg",
     secondaryImage: "/images/products/image39.jpg",
     gallery: ["/images/products/image39.jpg"]
