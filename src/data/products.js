@@ -35,13 +35,13 @@ export const PRODUCTS = [
     categories: ["storage"],
     tag: "Highboard",
     b2bTag: "Curved Storage",
-    price: 68500,
+    price: 72550,
     priceUnit: "",
     isFeatured: false,
     featuredRank: 99,
     isNew: true,
     releaseDate: "2026-10-12",
-    tagline: "Highboard \u00b7 Plywood, Oak Veneer \u00b7 EGP 68,500",
+    tagline: "Highboard \u00b7 Plywood, Oak Veneer \u00b7 EGP 72,550",
     description: "A luxurious curved design offering sleek storage.",
     materials: "Highboard \u2014 Plywood, oak veneer with steam-bent curved tambour doors",
     dimensions: {"standard": "120 cm (W) x 45 cm (D) x 155 cm (H)"},
@@ -1102,7 +1102,7 @@ export const PREVIOUS_CUSTOM_WORKS = [
     "title": "Prime Curve Highboard",
     "category": "Storage",
     "tag": "Curved Storage",
-    "price": "EGP 68,500",
+    "price": "EGP 72,550",
     "location": "New Cairo Penthouse \u00b7 Salon",
     "material": "Steam-Bent Natural Oak Tambour with Matte Black Steel Base",
     "dimensions": "Bespoke Curved Architectural Cabinet (140x50x165 cm)",
@@ -1218,7 +1218,7 @@ export const INSTAGRAM_POSTS = [
   {
     id: 'ig-2',
     image: '/images/products/image13.png',
-    caption: 'Curved oak veneer elegance: The Prime Curve Highboard — EGP 68,500.',
+    caption: 'Curved oak veneer elegance: The Prime Curve Highboard — EGP 72,550.',
     tag: 'Prime Curve'
   },
   {
