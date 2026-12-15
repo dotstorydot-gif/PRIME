@@ -56,7 +56,7 @@ export function StoreProvider({ children }) {
           id: 'prime-cloud-bed',
           name: 'Prime Cloud Bed',
           category: 'Beds',
-          price: 56000,
+          price: 69500,
           image: PRODUCTS[0].primaryImage,
           finish: 'Plywood & Natural Oak',
           size: '180 x 200 cm (Queen/King Standard)',

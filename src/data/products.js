@@ -8,13 +8,13 @@ export const PRODUCTS = [
     categories: ["beds"],
     tag: "Bed",
     b2bTag: "Upholstered Bed",
-    price: 56000,
+    price: 69500,
     priceUnit: "",
     isFeatured: true,
     featuredRank: 1,
     isNew: true,
     releaseDate: "2026-10-18",
-    tagline: "Upholstered Bed 180\u00d7200 \u00b7 Plywood & Oak Wood \u00b7 EGP 56,000",
+    tagline: "Upholstered Bed 180\u00d7200 \u00b7 Plywood & Oak Wood \u00b7 EGP 69,500",
     description: "A modern and cozy design featuring a soft upholstered curved base and split headboard, bringing ultimate comfort and smoothness to your room.",
     materials: "Upholstered Bed 180*200 \u2014 Plywood, oak wood",
     dimensions: {"standard": "180 x 200 cm Mattress Frame", "large": "200 x 200 cm King Frame"},
@@ -1177,7 +1177,7 @@ export const PREVIOUS_CUSTOM_WORKS = [
     "title": "Prime Cloud Bed Suite",
     "category": "Bed Suite",
     "tag": "Upholstered Bed",
-    "price": "EGP 56,000",
+    "price": "EGP 69,500",
     "location": "Palm Hills \u00b7 Bedroom Sanctuary",
     "material": "Cream Boucl\u00e9 Upholstery with European Oak Base",
     "dimensions": "Super King 200x200 cm with Matching Floating Nightstands",
@@ -1235,7 +1235,7 @@ export const INSTAGRAM_POSTS = [
   {
     id: 'ig-1',
     image: '/images/products/image1.jpg',
-    caption: 'The Prime Cloud Bed (180×200) in soft bouclé and natural oak — EGP 56,000.',
+    caption: 'The Prime Cloud Bed (180×200) in soft bouclé and natural oak — EGP 69,500.',
     tag: 'Prime Cloud Bed'
   },
   {
