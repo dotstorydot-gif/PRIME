@@ -89,13 +89,13 @@ export const PRODUCTS = [
     categories: ["dressers"],
     tag: "Dresser",
     b2bTag: "Wood Cabinet",
-    price: 42500,
+    price: 52500,
     priceUnit: "",
     isFeatured: true,
     featuredRank: 3,
     isNew: true,
     releaseDate: "2026-09-28",
-    tagline: "Wood Cabinet \u00b7 Plywood, oak wood \u00b7 EGP 42,500",
+    tagline: "Wood Cabinet \u00b7 Plywood, oak wood \u00b7 EGP 52,500",
     description: "A masterfully carved wooden design bringing timeless elegance to your space.",
     materials: "Wood Cabinet \u2014 Plywood, oak wood with hand-finished carved drawer faces",
     dimensions: {"standard": "150 cm (W) x 50 cm (D) x 85 cm (H)"},
@@ -1164,7 +1164,7 @@ export const PREVIOUS_CUSTOM_WORKS = [
     "title": "Prime Carve Cabinet",
     "category": "Dressers",
     "tag": "Wood Cabinet",
-    "price": "EGP 42,500",
+    "price": "EGP 52,500",
     "location": "Maadi Villa \u00b7 Master Suite",
     "material": "Solid European Oak with Fluted Carved Drawer Faces",
     "dimensions": "6-Drawer Bespoke Dresser (160x50x85 cm)",
@@ -1247,7 +1247,7 @@ export const INSTAGRAM_POSTS = [
   {
     id: 'ig-3',
     image: '/images/products/image21.jpg',
-    caption: 'Masterfully carved solid oak & plywood craftsmanship on the Prime Carve Dresser — EGP 42,500.',
+    caption: 'Masterfully carved solid oak & plywood craftsmanship on the Prime Carve Dresser — EGP 52,500.',
     tag: 'Prime Carve Dresser'
   },
   {
