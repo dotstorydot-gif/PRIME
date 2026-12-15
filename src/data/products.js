@@ -116,13 +116,13 @@ export const PRODUCTS = [
     categories: ["tv-units"],
     tag: "TV Unit",
     b2bTag: "Floating Media",
-    price: 33750,
+    price: 42000,
     priceUnit: "",
     isFeatured: true,
     featuredRank: 4,
     isNew: true,
     releaseDate: "2026-09-20",
-    tagline: "TV Unit \u00b7 Plywood, Oak Wood \u00b7 EGP 33,750",
+    tagline: "TV Unit \u00b7 Plywood, Oak Wood \u00b7 EGP 42,000",
     description: "A floating TV unit with refined geometric details.",
     materials: "Tv unit \u2014 Plywood, oak wood with geometric fluted front and cable access",
     dimensions: {"standard": "200 cm (W) x 40 cm (D) x 38 cm (H)"},
@@ -1231,7 +1231,7 @@ export const INSTAGRAM_POSTS = [
   {
     id: 'ig-5',
     image: '/images/products/image15.png',
-    caption: 'Floating geometric refinement: Prime Lattice TV Unit — EGP 33,750.',
+    caption: 'Floating geometric refinement: Prime Lattice TV Unit — EGP 42,000.',
     tag: 'Prime Lattice'
   },
   {
