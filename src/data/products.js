@@ -62,13 +62,13 @@ export const PRODUCTS = [
     categories: ["consoles"],
     tag: "Console",
     b2bTag: "Sideboard",
-    price: 58000,
+    price: 78600,
     priceUnit: "",
     isFeatured: true,
     featuredRank: 2,
     isNew: true,
     releaseDate: "2026-10-05",
-    tagline: "Architectural Sideboard \u00b7 Plywood & Oak Wood \u00b7 EGP 58,000",
+    tagline: "Architectural Sideboard \u00b7 Plywood & Oak Wood \u00b7 EGP 78,600",
     description: "A sleek dark design that adds a warm and unique touch to your space.",
     materials: "Plywood, oak wood with custom round timber handles and beech legs",
     dimensions: {"standard": "200 cm (W) x 48 cm (D) x 80 cm (H)"},
@@ -1151,7 +1151,7 @@ export const PREVIOUS_CUSTOM_WORKS = [
     "title": "Prime Shadow Sideboard",
     "category": "Console & Buffet",
     "tag": "Sideboard",
-    "price": "EGP 58,000",
+    "price": "EGP 78,600",
     "location": "Zamalek \u00b7 Reception",
     "material": "Blackened Oak with Solid Turned Beech Handles",
     "dimensions": "Architectural 4-Door Sideboard (220x48x82 cm)",
@@ -1253,7 +1253,7 @@ export const INSTAGRAM_POSTS = [
   {
     id: 'ig-4',
     image: '/images/products/image2.png',
-    caption: 'Contrast and warmth: The Prime Shadow Sideboard in blackened oak and natural timber — EGP 58,000.',
+    caption: 'Contrast and warmth: The Prime Shadow Sideboard in blackened oak and natural timber — EGP 78,600.',
     tag: 'Prime Shadow'
   },
   {
