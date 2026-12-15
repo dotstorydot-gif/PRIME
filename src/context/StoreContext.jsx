@@ -136,7 +136,7 @@ export function StoreProvider({ children }) {
             id: product.id,
             name: product.name,
             category: product.category,
-            price: product.price,
+            price: options.price ?? product.price,
             image: product.primaryImage,
             finish,
             size,

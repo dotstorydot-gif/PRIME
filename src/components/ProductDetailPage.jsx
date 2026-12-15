@@ -90,10 +90,14 @@ export default function ProductDetailPage() {
 
   const relatedProducts = PRODUCTS.filter(p => p.id !== product.id).slice(0, 3);
 
+  const selectedPieceBreakdown = product.priceBreakdown?.find(item => item.label === selectedSize);
+  const activePrice = selectedPieceBreakdown ? selectedPieceBreakdown.price : product.price;
+
   const handleAddToCart = () => {
     addToCart(product, {
       finish: selectedFinish,
       size: selectedSize,
+      price: activePrice,
       quantity
     });
   };
@@ -336,7 +340,7 @@ export default function ProductDetailPage() {
               {product.name}
             </h1>
             <p className="text-2xl font-serif text-[#1d2743] font-semibold">
-              {product.priceDisplay || formatEGP(product.price, product.priceUnit)}
+              {product.priceDisplay || formatEGP(activePrice, product.priceUnit)}
             </p>
             {product.isCustomized && (
               <p className="text-xs text-charcoal-500 font-light mt-0.5">
@@ -380,28 +384,36 @@ export default function ProductDetailPage() {
             </div>
           )}
 
-          {/* Option: Size */}
+          {/* Option: Size / Piece */}
           {product.sizes && (
             <div className="space-y-3">
               <label className="text-xs uppercase tracking-widest font-semibold text-charcoal-800 flex justify-between">
-                <span>Select Dimensions</span>
-                <span className="text-[11px] text-charcoal-500 font-normal">Standard & Bespoke</span>
+                <span>{product.priceBreakdown ? 'Select Piece' : 'Select Dimensions'}</span>
+                <span className="text-[11px] text-charcoal-500 font-normal">
+                  {product.priceBreakdown ? 'Individual Pricing' : 'Standard & Bespoke'}
+                </span>
               </label>
               <div className="space-y-2">
                 {product.sizes.map((s) => {
                   const isCurrent = selectedSize === s;
+                  const piecePrice = product.priceBreakdown?.find(item => item.label === s)?.price;
                   return (
                     <button
                       key={s}
                       onClick={() => setSelectedSize(s)}
-                      className={`w-full text-left px-4 py-3 border text-xs tracking-wider flex items-center justify-between transition-all ${
+                      className={`w-full text-left px-4 py-3 border text-xs tracking-wider flex items-center justify-between transition-all cursor-pointer ${
                         isCurrent 
                           ? 'border-[#1D2743] bg-[#FAF8F5] font-semibold text-charcoal-900' 
                           : 'border-[#D8D2C2] text-charcoal-600 hover:border-charcoal-400'
                       }`}
                     >
                       <span>{s}</span>
-                      {isCurrent && <Check className="w-4 h-4 text-[#1D2743]" />}
+                      <div className="flex items-center space-x-2">
+                        {piecePrice && (
+                          <span className="font-semibold text-[#1D2743]">{formatEGP(piecePrice)}</span>
+                        )}
+                        {isCurrent && <Check className="w-4 h-4 text-[#1D2743]" />}
+                      </div>
                     </button>
                   );
                 })}
@@ -450,7 +462,7 @@ export default function ProductDetailPage() {
                 ) : (
                   <>
                     <ShoppingBag className="w-4 h-4" />
-                    <span>Add to Bag — {formatEGP(product.price * quantity, product.priceUnit)}</span>
+                    <span>Add to Bag — {formatEGP(activePrice * quantity, product.priceUnit)}</span>
                   </>
                 )}
               </button>

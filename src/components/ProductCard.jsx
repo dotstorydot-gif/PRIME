@@ -134,9 +134,20 @@ export default function ProductCard({ product }) {
             {product.name}
           </h3>
 
-          <p className="text-xs sm:text-sm font-sans text-[#1D2743] font-semibold tracking-wide">
-            {product.priceDisplay || formatEGP(product.price, product.priceUnit)}
-          </p>
+          {product.priceBreakdown ? (
+            <div className="space-y-0.5 pt-0.5">
+              {product.priceBreakdown.map((item) => (
+                <p key={item.label} className="text-xs font-sans text-[#1D2743] tracking-wide flex items-center justify-between max-w-[210px]">
+                  <span className="text-charcoal-600 font-medium">{item.label}:</span>
+                  <span className="font-semibold">{formatEGP(item.price)}</span>
+                </p>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs sm:text-sm font-sans text-[#1D2743] font-semibold tracking-wide">
+              {product.priceDisplay || formatEGP(product.price, product.priceUnit)}
+            </p>
+          )}
         </div>
 
         {/* Corner Add Icon */}

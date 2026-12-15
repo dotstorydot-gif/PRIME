@@ -65,12 +65,18 @@ export default function QuickViewModal() {
 
   useEffect(() => {
     setActiveImageIndex(0);
+    if (product.finishes && product.finishes[0]) setSelectedFinish(product.finishes[0].name);
+    if (product.sizes && product.sizes[0]) setSelectedSize(product.sizes[0]);
   }, [product.id]);
+
+  const selectedPieceBreakdown = product.priceBreakdown?.find(item => item.label === selectedSize);
+  const activePrice = selectedPieceBreakdown ? selectedPieceBreakdown.price : product.price;
 
   const handleAdd = () => {
     addToCart(product, {
       finish: selectedFinish,
       size: selectedSize,
+      price: activePrice,
       quantity
     });
     setQuickViewProduct(null);
@@ -190,11 +196,37 @@ export default function QuickViewModal() {
                 {product.name}
               </h3>
               <p className="text-xl font-serif text-[#1d2743] font-semibold mt-2">
-                {product.priceDisplay || formatEGP(product.price, product.priceUnit)}
+                {product.priceDisplay || formatEGP(activePrice, product.priceUnit)}
               </p>
               <p className="text-xs text-charcoal-600 font-light mt-3 leading-relaxed">
                 {product.tagline || product.description}
               </p>
+
+              {/* Piece Options (for multi-piece suites with individual pricing) */}
+              {product.priceBreakdown && (
+                <div className="mt-4 space-y-2">
+                  <label className="text-[11px] uppercase tracking-wider text-charcoal-700 font-semibold block">
+                    Select Piece: <span className="font-normal text-charcoal-500">{selectedSize}</span>
+                  </label>
+                  <div className="space-y-1.5">
+                    {product.priceBreakdown.map((item) => (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={() => setSelectedSize(item.label)}
+                        className={`w-full px-3 py-2 text-[11px] border tracking-wider transition-all flex items-center justify-between cursor-pointer ${
+                          selectedSize === item.label
+                            ? 'border-[#1D2743] bg-wood-100 font-semibold text-charcoal-900'
+                            : 'border-[#D8D2C2] bg-white text-charcoal-600 hover:border-wood-400'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <span className="font-semibold text-[#1D2743]">{formatEGP(item.price)}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Finish Options */}
               {product.finishes && (
