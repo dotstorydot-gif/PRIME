@@ -926,9 +926,9 @@ export const PRODUCTS = [
     delivery: "White-glove delivery and on-site installation included.",
     finishes: [{"name": "Natural Oak", "hex": "#D7C4A5"}, {"name": "Dark Walnut", "hex": "#4A3525"}],
     sizes: ["Custom Layout (Per m²)"],
-    primaryImage: "/images/products/image11.png",
-    secondaryImage: "/images/products/image11.png",
-    gallery: ["/images/products/image11.png"]
+    primaryImage: "/images/products/glass-enclosed-kitchen.jpg",
+    secondaryImage: "/images/products/glass-enclosed-kitchen.jpg",
+    gallery: ["/images/products/glass-enclosed-kitchen.jpg"]
   },
 {
     id: "prime-essence",
@@ -1014,7 +1014,7 @@ export const PREVIOUS_CUSTOM_WORKS = [
     "location": "Zamalek Penthouse · Glass Enclosed Kitchen",
     "material": "Solid European Oak, Plywood & Tempered Glass Sliding System",
     "dimensions": "Bespoke Wood Kitchen with Floor-to-Ceiling Glass Sliding Doors",
-    "image": "/images/products/image11.png",
+    "image": "/images/products/glass-enclosed-kitchen.jpg",
     "pieceType": "Kitchen & Pantry Suite",
     "isCustomizeCategory": true
   },
