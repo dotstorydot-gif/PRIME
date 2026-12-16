@@ -460,9 +460,9 @@ export const PRODUCTS = [
     delivery: "Delivered assembled and placed.",
     finishes: [{"name": "Satin Gold Frame & Natural Wood Top", "hex": "#C8A986"}],
     sizes: ["Pair Nesting Set"],
-    primaryImage: "/images/products/image35.jpg",
-    secondaryImage: "/images/products/image35.jpg",
-    gallery: ["/images/products/image35.jpg"]
+    primaryImage: "/images/products/prime-palace-table.jpg",
+    secondaryImage: "/images/products/prime-palace-table.jpg",
+    gallery: ["/images/products/prime-palace-table.jpg"]
   },
 {
     id: "prime-lumina-tv-unit",
