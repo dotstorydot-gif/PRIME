@@ -19,7 +19,7 @@ export default function ProductCard({ product }) {
 
   const handleQuickAdd = (e) => {
     e.stopPropagation();
-    if (product.isCustomized || !product.price) {
+    if (product.isCustomized || !product.price || product.priceBreakdown) {
       viewProduct(product.id);
       return;
     }
@@ -135,14 +135,10 @@ export default function ProductCard({ product }) {
           </h3>
 
           {product.priceBreakdown ? (
-            <div className="space-y-0.5 pt-0.5">
-              {product.priceBreakdown.map((item) => (
-                <p key={item.label} className="text-xs font-sans text-[#1D2743] tracking-wide flex items-center justify-between max-w-[210px]">
-                  <span className="text-charcoal-600 font-medium">{item.label}:</span>
-                  <span className="font-semibold">{formatEGP(item.price)}</span>
-                </p>
-              ))}
-            </div>
+            <p className="text-xs sm:text-sm font-sans text-[#1D2743] font-semibold tracking-wide">
+              <span className="font-normal text-charcoal-600">Starting from: </span>
+              {formatEGP(Math.min(...product.priceBreakdown.map((item) => item.price)))}
+            </p>
           ) : (
             <p className="text-xs sm:text-sm font-sans text-[#1D2743] font-semibold tracking-wide">
               {product.priceDisplay || formatEGP(product.price, product.priceUnit)}

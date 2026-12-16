@@ -586,20 +586,21 @@ export const PRODUCTS = [
     priceUnit: "",
     priceBreakdown: [
       { label: "Bed", price: 89000 },
-      { label: "Night Stand", price: 31500 }
+      { label: "Night Stand", price: 31500 },
+      { label: "Whole Set (Bed + 2 Night Stands)", shortLabel: "Whole Set", price: 152000, isWholeSet: true }
     ],
     isFeatured: false,
     featuredRank: 99,
     isNew: false,
     releaseDate: "2026-05-10",
-    tagline: "Soft Luxury Classic White Bed & Matching Night Stand",
-    description: "Soft luxury in a classic white carved design bringing pure serenity to your room — available individually as the Bed or matching Night Stand.",
+    tagline: "Soft Luxury Classic White Bed & Matching Night Stands",
+    description: "Soft luxury in a classic white carved design bringing pure serenity to your room — available individually as the Bed, Night Stand, or as the Complete Whole Set.",
     materials: "Solid European Oak, Beech wood & Architectural Plywood",
     dimensions: {"standard": "180 x 200 cm Mattress Frame"},
     leadTime: "3 \u2013 4 Weeks",
     delivery: "White-glove delivery and bedroom installation.",
     finishes: [{"name": "Pearl White Boucl\u00e9 & Oak", "hex": "#F5F3EF"}],
-    sizes: ["Bed", "Night Stand"],
+    sizes: ["Bed", "Night Stand", "Whole Set (Bed + 2 Night Stands)"],
     primaryImage: "/images/products/image18.png",
     secondaryImage: "/images/products/image18.png",
     gallery: ["/images/products/image18.png"]
@@ -619,20 +620,21 @@ export const PRODUCTS = [
     priceBreakdown: [
       { label: "Dining Table", price: 85000 },
       { label: "Buffet", price: 125000 },
-      { label: "Chair", price: 16500 }
+      { label: "Chair", price: 16500 },
+      { label: "Whole Set (Table + Buffet + 8 Chairs)", shortLabel: "Whole Set", price: 342000, isWholeSet: true }
     ],
     isFeatured: true,
     featuredRank: 6,
     isNew: true,
     releaseDate: "2026-10-10",
     tagline: "Dining Table · Buffet · Medallion Dining Chairs",
-    description: "A luxurious dining suite blending elegance and comfort for unforgettable family moments — available individually as the Dining Table, matching Buffet, or upholstered Dining Chairs.",
+    description: "A luxurious dining suite blending elegance and comfort for unforgettable family moments — available individually as the Dining Table, matching Buffet, upholstered Dining Chairs, or as the Complete Whole Set.",
     materials: "Solid European Oak, Beech wood & Architectural Plywood",
     dimensions: {"standard": "240 cm (L) x 110 cm (W) x 76 cm (H)", "large": "280 cm (L) x 120 cm (W) x 76 cm (H)"},
     leadTime: "3 \u2013 5 Weeks",
     delivery: "White-glove dining room delivery and assembly.",
     finishes: [{"name": "Natural Solid Oak", "hex": "#D7C4A5"}, {"name": "Dark Smoked Walnut", "hex": "#533C29"}],
-    sizes: ["Dining Table", "Buffet", "Chair"],
+    sizes: ["Dining Table", "Buffet", "Chair", "Whole Set (Table + Buffet + 8 Chairs)"],
     primaryImage: "/images/products/image33.png",
     secondaryImage: "/images/products/image33.png",
     gallery: ["/images/products/image33.png"]
@@ -650,20 +652,21 @@ export const PRODUCTS = [
     priceUnit: "",
     priceBreakdown: [
       { label: "Table", price: 90000 },
-      { label: "Chair", price: 18500 }
+      { label: "Chair", price: 18500 },
+      { label: "Whole Set (Table + 10 Chairs)", shortLabel: "Whole Set", price: 275000, isWholeSet: true }
     ],
     isFeatured: false,
     featuredRank: 99,
     isNew: false,
     releaseDate: "2026-05-02",
     tagline: "Solid Walnut Dining Table & Matching Upholstered Chairs",
-    description: "A spacious, prestigious dining centerpiece crafted with natural chamfered wood edges and an architectural central plinth base — available individually as the Dining Table or matching upholstered Chairs.",
+    description: "A spacious, prestigious dining centerpiece crafted with natural chamfered wood edges and an architectural central plinth base — available individually as the Dining Table, matching upholstered Chairs, or as the Complete Whole Set.",
     materials: "Solid European Walnut, Beech wood core & Architectural Plywood",
     dimensions: {"standard": "260 cm (L) x 110 cm (W) x 76 cm (H)", "large": "300 cm (L) x 120 cm (W) x 76 cm (H)"},
     leadTime: "4 – 5 Weeks",
     delivery: "White-glove dining room delivery, precision assembly and chair placement.",
     finishes: [{"name": "Warm Smoked Walnut", "hex": "#533C29"}, {"name": "European Natural Oak", "hex": "#D7C4A5"}],
-    sizes: ["Table", "Chair"],
+    sizes: ["Table", "Chair", "Whole Set (Table + 10 Chairs)"],
     primaryImage: "/images/products/image5.jpg",
     secondaryImage: "/images/products/image8.jpg",
     gallery: [
