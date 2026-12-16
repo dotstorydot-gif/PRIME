@@ -527,7 +527,7 @@ export const PRODUCTS = [
     categories: ["dressers"],
     tag: "Dresser",
     b2bTag: "Vanity Unit",
-    price: 34500,
+    price: 85000,
     priceUnit: "",
     isFeatured: false,
     featuredRank: 99,
