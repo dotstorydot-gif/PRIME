@@ -419,7 +419,7 @@ export const PRODUCTS = [
     categories: ["tables"],
     tag: "Coffee Table",
     b2bTag: "Centerpiece",
-    price: 22500,
+    price: 28000,
     priceUnit: "",
     isFeatured: false,
     featuredRank: 99,
