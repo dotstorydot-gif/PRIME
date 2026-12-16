@@ -352,8 +352,8 @@ export default function ProductDetailPage() {
             </p>
           </div>
 
-          {/* Option: Wood Finish */}
-          {product.finishes && (
+          {/* Option: Wood Finish (only shown for Customized / Price based on m² products) */}
+          {(product.isCustomized || !product.price) && product.finishes && (
             <div className="space-y-3">
               <label className="text-xs uppercase tracking-widest font-semibold text-charcoal-800 flex justify-between">
                 <span>Timber Finish</span>
@@ -384,8 +384,8 @@ export default function ProductDetailPage() {
             </div>
           )}
 
-          {/* Option: Size / Piece */}
-          {product.sizes && (
+          {/* Option: Size / Piece (Select Dimensions only for Customized / per m²; Select Piece for multi-piece suites) */}
+          {(product.isCustomized || !product.price || product.priceBreakdown) && product.sizes && (
             <div className="space-y-3">
               <label className="text-xs uppercase tracking-widest font-semibold text-charcoal-800 flex justify-between">
                 <span>{product.priceBreakdown ? 'Select Piece' : 'Select Dimensions'}</span>

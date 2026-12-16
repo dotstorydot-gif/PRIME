@@ -228,8 +228,8 @@ export default function QuickViewModal() {
                 </div>
               )}
 
-              {/* Finish Options */}
-              {product.finishes && (
+              {/* Finish Options (only for Customized / Price based on m² products) */}
+              {(product.isCustomized || !product.price) && product.finishes && (
                 <div className="mt-4 space-y-2">
                   <label className="text-[11px] uppercase tracking-wider text-charcoal-700 font-semibold block">
                     Finish: <span className="font-normal text-charcoal-500">{selectedFinish}</span>
