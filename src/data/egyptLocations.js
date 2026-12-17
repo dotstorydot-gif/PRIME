@@ -1,0 +1,302 @@
+export const EGYPT_LOCATIONS_BY_GOVERNORATE = {
+  'Cairo': [
+    'New Cairo / 5th Settlement',
+    'Madinaty',
+    'Al Rehab City',
+    'Mostakbal City',
+    'New Administrative Capital',
+    'Katameya / Katameya Heights',
+    'Maadi / Degla',
+    'Zahraa El Maadi',
+    'Zamalek',
+    'Garden City',
+    'Heliopolis',
+    'Sheraton',
+    'Nasr City',
+    'Mokattam',
+    'El Shorouk City',
+    'Badr City',
+    'Downtown Cairo',
+    'Shubra',
+    'Ain Shams',
+    'Helwan',
+    'Other Cairo Area'
+  ],
+  'Giza': [
+    'Sheikh Zayed',
+    'New Zayed',
+    '6th of October',
+    'Hadayek October',
+    'Palm Hills / Beverly Hills',
+    'Mohandessin',
+    'Dokki',
+    'Agouza',
+    'Smart Village / Abu Rawash',
+    'Hadayek El Ahram',
+    'Haram',
+    'Faisal',
+    'Imbaba',
+    'El Badrashein',
+    'Other Giza Area'
+  ],
+  'Alexandria': [
+    'Smouha',
+    'Kafr Abdo',
+    'Roushdy',
+    'Gleem',
+    'San Stefano',
+    'Stanley',
+    'Sidi Gaber',
+    'Sporting',
+    'Louran',
+    'Miami',
+    'Montaza',
+    'Sidi Bishr',
+    'Borg El Arab',
+    'King Mariout',
+    'Agami',
+    'Moharam Bek',
+    'Other Alexandria Area'
+  ],
+  'Matrouh (North Coast / Sahel)': [
+    'New Alamein',
+    'Marassi',
+    'Hacienda / Sidi Abdel Rahman',
+    'Ras El Hekma',
+    'Marina',
+    'North Coast (Km 34 – 100)',
+    'Marsa Matrouh',
+    'El Dabaa',
+    'Siwa',
+    'Other Matrouh Area'
+  ],
+  'Red Sea': [
+    'El Gouna',
+    'Hurghada',
+    'Sahl Hasheesh',
+    'Soma Bay',
+    'Makadi Bay',
+    'Safaga',
+    'Marsa Alam',
+    'El Quseir',
+    'Ras Gharib',
+    'Other Red Sea Area'
+  ],
+  'Suez': [
+    'Ain Sokhna',
+    'Galala City',
+    'Suez City',
+    'Port Tawfik',
+    'Ataqa',
+    'Other Suez Area'
+  ],
+  'South Sinai': [
+    'Sharm El Sheikh',
+    'Dahab',
+    'Ras Sedr',
+    'Nuweiba',
+    'Taba',
+    'El Tor',
+    'Saint Catherine',
+    'Other South Sinai Area'
+  ],
+  'Dakahlia': [
+    'Mansoura',
+    'New Mansoura',
+    'Talkha',
+    'Mit Ghamr',
+    'Aga',
+    'El Senbellawein',
+    'Belqas',
+    'Dekernes',
+    'Gamasa',
+    'Other Dakahlia Area'
+  ],
+  'Sharqia': [
+    '10th of Ramadan City',
+    'Zagazig',
+    'Bilbeis',
+    'Minya El Qamh',
+    'Faqous',
+    'Abu Hammad',
+    'Hehia',
+    'Other Sharqia Area'
+  ],
+  'Qalyubia': [
+    'Obour City',
+    'New Obour',
+    'Banha',
+    'Shubra El Kheima',
+    'Qalyub',
+    'El Khanka',
+    'Shibin El Qanater',
+    'Toukh',
+    'El Qanatir El Khayreya',
+    'Other Qalyubia Area'
+  ],
+  'Gharbia': [
+    'Tanta',
+    'El Mahalla El Kubra',
+    'Kafr El Zayat',
+    'Zifta',
+    'Samanoud',
+    'Basyoun',
+    'Qutour',
+    'Other Gharbia Area'
+  ],
+  'Monufia': [
+    'Sadat City',
+    'Shibin El Kom',
+    'Menouf',
+    'Ashmoun',
+    'Quesna',
+    'El Bagour',
+    'Berket El Sabaa',
+    'Other Monufia Area'
+  ],
+  'Beheira': [
+    'Damanhour',
+    'Kafr El Dawwar',
+    'Rashid (Rosetta)',
+    'Wadi El Natrun',
+    'Edku',
+    'Kom Hamada',
+    'Etay El Baroud',
+    'Abu Hommos',
+    'Other Beheira Area'
+  ],
+  'Kafr El Sheikh': [
+    'Kafr El Sheikh City',
+    'Desouk',
+    'Baltim',
+    'El Hamoul',
+    'Biyala',
+    'Fouh',
+    'Sidi Salem',
+    'Other Kafr El Sheikh Area'
+  ],
+  'Damietta': [
+    'New Damietta',
+    'Damietta City',
+    'Ras El Bar',
+    'Faraskour',
+    'Kafr Saad',
+    'El Zarqa',
+    'Other Damietta Area'
+  ],
+  'Port Said': [
+    'Port Said City',
+    'Port Fouad',
+    'El Sharq',
+    'El Arab',
+    'El Manakh',
+    'El Zohour',
+    'Other Port Said Area'
+  ],
+  'Ismailia': [
+    'Ismailia City',
+    'Fayed',
+    'El Qantara',
+    'El Tal El Kebir',
+    'Abu Suweir',
+    'Other Ismailia Area'
+  ],
+  'Faiyum': [
+    'Faiyum City',
+    'New Faiyum',
+    'Tunis Village',
+    'Sinnuris',
+    'Ibshaway',
+    'Tamiya',
+    'Itsa',
+    'Other Faiyum Area'
+  ],
+  'Beni Suef': [
+    'Beni Suef City',
+    'New Beni Suef',
+    'El Wasta',
+    'Nasser',
+    'Biba',
+    'El Fashn',
+    'Ihnasya',
+    'Other Beni Suef Area'
+  ],
+  'Minya': [
+    'Minya City',
+    'New Minya',
+    'Mallawi',
+    'Samalut',
+    'Beni Mazar',
+    'Maghagha',
+    'Matay',
+    'Deir Mawas',
+    'Other Minya Area'
+  ],
+  'Asyut': [
+    'Asyut City',
+    'New Asyut',
+    'Dairut',
+    'Manfalut',
+    'El Qusiya',
+    'Abnoub',
+    'Abu Tig',
+    'Other Asyut Area'
+  ],
+  'Sohag': [
+    'Sohag City',
+    'New Sohag',
+    'Akhmim',
+    'Girga',
+    'Tahta',
+    'Tima',
+    'El Balyana',
+    'El Maragha',
+    'Other Sohag Area'
+  ],
+  'Qena': [
+    'Qena City',
+    'New Qena',
+    'Nag Hammadi',
+    'Qus',
+    'Dishna',
+    'Abu Tesht',
+    'Farshout',
+    'Other Qena Area'
+  ],
+  'Luxor': [
+    'Luxor City',
+    'New Tiba',
+    'Esna',
+    'Armant',
+    'El Bayadiya',
+    'El Tod',
+    'Other Luxor Area'
+  ],
+  'Aswan': [
+    'Aswan City',
+    'New Aswan',
+    'Kom Ombo',
+    'Edfu',
+    'Daraw',
+    'Abu Simbel',
+    'Other Aswan Area'
+  ],
+  'New Valley (El Wadi El Gedid)': [
+    'El Kharga',
+    'El Dakhla',
+    'El Farafra',
+    'Baris',
+    'Balat',
+    'Other New Valley Area'
+  ],
+  'North Sinai': [
+    'El Arish',
+    'Bir El Abd',
+    'Sheikh Zuweid',
+    'Rafah',
+    'Nakhl',
+    'Other North Sinai Area'
+  ]
+};
+
+export const EGYPT_GOVERNORATES = Object.keys(EGYPT_LOCATIONS_BY_GOVERNORATE);

@@ -15,6 +15,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { PREVIOUS_CUSTOM_WORKS } from '../data/products';
+import { EGYPT_GOVERNORATES, EGYPT_LOCATIONS_BY_GOVERNORATE } from '../data/egyptLocations';
 import FormDropdown from './FormDropdown';
 
 export default function CustomFurniturePage() {
@@ -36,7 +37,8 @@ export default function CustomFurniturePage() {
     name: '',
     phone: '',
     email: '',
-    city: 'New Cairo / 5th Settlement',
+    governorate: 'Cairo',
+    city: EGYPT_LOCATIONS_BY_GOVERNORATE['Cairo'][0],
     imagePreview: null,
     selectedCustomWorkTitle: ''
   });
@@ -112,15 +114,16 @@ export default function CustomFurniturePage() {
     'Custom Storage Dividers & Trays'
   ];
 
-  const cityOptions = [
-    { value: 'New Cairo / 5th Settlement', label: 'New Cairo / 5th Settlement' },
-    { value: 'Sheikh Zayed / 6th October', label: 'Sheikh Zayed / 6th October' },
-    { value: 'Maadi / Zamalek / Garden City', label: 'Maadi / Zamalek / Garden City' },
-    { value: 'Heliopolis / Nasr City', label: 'Heliopolis / Nasr City' },
-    { value: 'Alexandria', label: 'Alexandria' },
-    { value: 'North Coast (Sahel) / Gouna', label: 'North Coast (Sahel) / El Gouna' },
-    { value: 'Other Egypt Governorate', label: 'Other Egypt Governorate' }
-  ];
+  const locationOptions = EGYPT_LOCATIONS_BY_GOVERNORATE[formData.governorate] || [];
+
+  const handleGovernorateChange = (newGovernorate) => {
+    const areas = EGYPT_LOCATIONS_BY_GOVERNORATE[newGovernorate] || [];
+    setFormData(prev => ({
+      ...prev,
+      governorate: newGovernorate,
+      city: areas[0] || ''
+    }));
+  };
 
   const handleImageUpload = (e) => {
     const file = e.target.files && e.target.files[0];
@@ -177,7 +180,8 @@ export default function CustomFurniturePage() {
       name: '',
       phone: '',
       email: '',
-      city: 'New Cairo / 5th Settlement',
+      governorate: 'Cairo',
+      city: EGYPT_LOCATIONS_BY_GOVERNORATE['Cairo'][0],
       imagePreview: null,
       selectedCustomWorkTitle: ''
     });
@@ -259,6 +263,7 @@ export default function CustomFurniturePage() {
             {formData.accessories && <p><strong>Accessories:</strong> {formData.accessories}</p>}
             {formData.width && <p><strong>Dimensions:</strong> {formData.width}W x {formData.height}H x {formData.depth}D cm</p>}
             <p><strong>Contact:</strong> {formData.name} ({formData.phone})</p>
+            <p><strong>Location:</strong> {formData.governorate} — {formData.city}</p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -724,7 +729,7 @@ export default function CustomFurniturePage() {
                 />
               </div>
 
-              <div>
+              <div className="sm:col-span-2">
                 <label className="block text-[11px] uppercase tracking-wider text-charcoal-600 mb-1">
                   Email Address *
                 </label>
@@ -740,12 +745,24 @@ export default function CustomFurniturePage() {
 
               <div>
                 <label className="block text-[11px] uppercase tracking-wider text-charcoal-600 mb-1">
-                  Location / Area
+                  Governorate *
+                </label>
+                <FormDropdown
+                  value={formData.governorate}
+                  onChange={handleGovernorateChange}
+                  options={EGYPT_GOVERNORATES}
+                  paddingClass="px-4 py-3"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] uppercase tracking-wider text-charcoal-600 mb-1">
+                  Location / Area *
                 </label>
                 <FormDropdown
                   value={formData.city}
                   onChange={(val) => setFormData(prev => ({ ...prev, city: val }))}
-                  options={cityOptions}
+                  options={locationOptions}
                   paddingClass="px-4 py-3"
                 />
               </div>

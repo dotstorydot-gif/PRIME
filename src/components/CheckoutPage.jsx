@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useStore } from '../context/StoreContext';
+import { EGYPT_GOVERNORATES, EGYPT_LOCATIONS_BY_GOVERNORATE } from '../data/egyptLocations';
+import FormDropdown from './FormDropdown';
 import { 
   CheckCircle2, 
   CreditCard, 
@@ -21,7 +23,7 @@ export default function CheckoutPage() {
     email: '',
     phone: '',
     governorate: 'Cairo',
-    district: '',
+    district: EGYPT_LOCATIONS_BY_GOVERNORATE['Cairo'][0],
     streetAddress: '',
     buildingVilla: '',
     apartmentFloor: '',
@@ -231,31 +233,30 @@ export default function CheckoutPage() {
                 <label className="block text-[11px] uppercase tracking-wider text-charcoal-600 mb-1">
                   Governorate *
                 </label>
-                <select
+                <FormDropdown
                   value={formData.governorate}
-                  onChange={(e) => setFormData(prev => ({ ...prev, governorate: e.target.value }))}
-                  className="w-full bg-white border border-[#D8D2C2] px-4 py-3 text-xs text-charcoal-800 focus:outline-none focus:border-wood-700"
-                >
-                  <option value="Cairo">Cairo (New Cairo, Maadi, Zamalek, Heliopolis)</option>
-                  <option value="Giza">Giza (Sheikh Zayed, 6th of October, Dokki)</option>
-                  <option value="Alexandria">Alexandria</option>
-                  <option value="Red Sea">Red Sea (El Gouna / Hurghada)</option>
-                  <option value="Matrouh">North Coast (Sahel / Almaza)</option>
-                  <option value="Other">Other Governorate</option>
-                </select>
+                  onChange={(newGov) => {
+                    const areas = EGYPT_LOCATIONS_BY_GOVERNORATE[newGov] || [];
+                    setFormData(prev => ({
+                      ...prev,
+                      governorate: newGov,
+                      district: areas[0] || ''
+                    }));
+                  }}
+                  options={EGYPT_GOVERNORATES}
+                  paddingClass="px-4 py-3"
+                />
               </div>
 
               <div>
                 <label className="block text-[11px] uppercase tracking-wider text-charcoal-600 mb-1">
-                  District / Compound Name *
+                  Location / Area *
                 </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Katameya Heights / Allegria"
+                <FormDropdown
                   value={formData.district}
-                  onChange={(e) => setFormData(prev => ({ ...prev, district: e.target.value }))}
-                  className="w-full bg-white border border-[#D8D2C2] px-4 py-3 text-xs text-charcoal-800 focus:outline-none focus:border-wood-700"
+                  onChange={(val) => setFormData(prev => ({ ...prev, district: val }))}
+                  options={EGYPT_LOCATIONS_BY_GOVERNORATE[formData.governorate] || []}
+                  paddingClass="px-4 py-3"
                 />
               </div>
 
